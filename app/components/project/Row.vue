@@ -16,11 +16,11 @@
       class="hidden aspect-[4/3] w-36 self-start rounded-lg border border-rule object-cover object-top md:block"
     />
     <div v-else-if="thumbnail" class="hidden md:block" aria-hidden="true"></div>
-    <h3 class="text-[1.25rem] font-bold" style="font-stretch: 110%">
+    <component :is="headingTag" class="text-[1.25rem] font-bold" style="font-stretch: 110%">
       <NuxtLink :to="`/projects/${project.slug}`" class="hover:text-accent-ink">
         {{ project.title }}
       </NuxtLink>
-    </h3>
+    </component>
     <div>
       <p class="max-w-[60ch]">{{ project.description }}</p>
       <UiTagList :items="project.stack" class="mt-3" />
@@ -33,5 +33,8 @@
 <script setup lang="ts">
 import type { ProjectsCollectionItem } from "@nuxt/content";
 
-defineProps<{ project: ProjectsCollectionItem; thumbnail?: boolean }>();
+withDefaults(
+  defineProps<{ project: ProjectsCollectionItem; thumbnail?: boolean; headingTag?: "h2" | "h3" }>(),
+  { headingTag: "h3" }
+);
 </script>

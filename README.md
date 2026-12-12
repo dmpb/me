@@ -62,6 +62,15 @@ la página de inicio), `stack`, `image` (en `public/projects/`), `demo` y `repo`
 - `docker/` configuración de nginx
 - `.claude/skills/portfolio-design/` sistema de diseño del sitio
 
+## SEO
+
+- Cada página define título, descripción, URL canónica y etiquetas Open Graph con `useSiteSeo()`
+  (`app/composables/useSiteSeo.ts`). La imagen para compartir está en `public/og/`.
+- La página de inicio incluye datos estructurados `Person` (schema.org) generados desde `content/profile.yml`.
+- `sitemap.xml` se genera en la build desde el contenido. Como el sitio vive en `/me/`, el
+  `robots.txt` del dominio no depende de este repositorio: registra
+  `https://dmpb.github.io/me/sitemap.xml` en Google Search Console.
+
 ## Deploy
 
 El deploy es automático. Cada push a `main` ejecuta los tests, genera el sitio y lo publica

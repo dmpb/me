@@ -51,8 +51,8 @@ Los tokens viven en `app/assets/css/main.css` como variables CSS y se exponen a 
 
 ### Tipografía
 
-Una sola familia con dos anchos: **Archivo** (variable con eje `wdth`, alojada en el sitio con
-`@fontsource-variable/archivo/wdth.css`).
+Una sola familia con dos anchos: **Archivo** (variable con ejes `wght` y `wdth`). El subconjunto
+latino está en `public/fonts/` (licencia OFL) y se precarga desde `nuxt.config.ts`.
 
 - Display: utilidad `type-display` (ancho 125 %, peso 800) para el nombre y los títulos de sección;
   `section-title` aplica además el tamaño. Los títulos menores (empresa, proyecto) usan peso 700 y ancho 110 %.
@@ -119,10 +119,13 @@ El sitio no ofrece el CV en PDF para descargar.
 
 - Responsive desde 360 px. Foco visible (anillo ámbar de 2 px). HTML semántico (`header`, `main`,
   `section` con `aria-labelledby`, `ol` para la cronología).
-- Imágenes con `@nuxt/image` (WebP/AVIF, `sizes`, `loading="lazy"` excepto la foto del hero).
+- Imágenes con `<NuxtImg format="webp">` y `sizes` en píxeles por breakpoint (las unidades `vw`
+  generan entradas inválidas en esta versión). No pasar `width`+`height` salvo que se quiera recortar.
+  `loading="lazy"` excepto en la imagen principal de cada página.
 - Íconos SVG en línea con `UiIcon` (`app/components/ui/Icon.vue`); para uno nuevo, agregar su path
   ahí. Sin Font Awesome ni emojis como íconos (tampoco en los Markdown de proyectos).
-- Lighthouse ≥ 95 en todas las categorías.
+- Lighthouse medido sobre nginx con gzip (`docker compose --profile prod up`): rendimiento ≥ 90 en
+  móvil y 100 en accesibilidad, buenas prácticas y SEO. Cada página usa `useSiteSeo()`.
 
 ## Flujo de trabajo
 

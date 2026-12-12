@@ -7,7 +7,13 @@
     <section class="py-12 md:py-16" aria-label="Lista de proyectos">
       <div class="wrap">
         <div class="border-t border-rule">
-          <ProjectRow v-for="project in projects" :key="project.slug" :project="project" thumbnail />
+          <ProjectRow
+            v-for="project in projects"
+            :key="project.slug"
+            :project="project"
+            heading-tag="h2"
+            thumbnail
+          />
         </div>
       </div>
     </section>
