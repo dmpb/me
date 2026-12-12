@@ -1,0 +1,1 @@
+import{$ as e,Z as t,t as n,z as r}from"#entry";var i={};function a(n,i){return t(),r(`strong`,null,[e(n.$slots,`default`)])}var o=Object.assign(n(i,[[`render`,a]]),{__name:`ProseStrong`});export{o as default};

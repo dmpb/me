@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{$ as e,I as t,R as n,W as r,Z as i,gt as a,z as o}from"#entry";var s={class:`wrap pb-12 pt-12 md:pb-16 md:pt-16`},c={class:`type-display text-[2.75rem] md:text-[4.5rem]`},l={key:0,class:`mt-5 max-w-[60ch] text-lg text-body`},u=Object.assign(r({__name:`PageHero`,props:{title:{},description:{}},setup(r){return(u,d)=>(i(),o(`section`,null,[t(`div`,s,[e(u.$slots,`before`),t(`h1`,c,a(r.title),1),r.description?(i(),o(`p`,l,a(r.description),1)):n(``,!0),e(u.$slots,`default`)])]))}}),{__name:`UiPageHero`});export{u as t};
