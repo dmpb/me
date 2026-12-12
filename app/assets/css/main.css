@@ -67,6 +67,18 @@
 }
 
 @layer components {
+  .site-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(to right, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+      linear-gradient(110deg, rgba(59, 130, 246, 0.1) 0%, transparent 45%, transparent 55%, rgba(100, 116, 139, 0.08) 100%);
+    background-size: 96px 96px, 96px 96px, 16px 16px, 16px 16px, 100% 100%;
+    opacity: 0.52;
+    mix-blend-mode: screen;
+    mask-image: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.8) 40%, rgba(0, 0, 0, 0.55) 70%, transparent 90%);
+  }
   .app-shell {
     background: var(--app-bg);
   }

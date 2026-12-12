@@ -6,7 +6,6 @@ const gaId = "G-BR27DERQBP";
 
 export default defineNuxtConfig({
   compatibilityDate: "2026-03-14",
-  ssr: false,
 
   app: {
     baseURL: "/me/",
