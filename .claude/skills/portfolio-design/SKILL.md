@@ -19,107 +19,80 @@ description: Sistema de diseño del portafolio de Daniel Ponce (dmpb.github.io/m
   Leerlo antes de escribir contenido. Si el sitio y el CV no coinciden, gana el CV.
   El PDF nunca se copia a `public/` ni se sube al repositorio.
 
-## Identidad: "Plano y territorio"
+## Identidad: "Changelog"
 
-Daniel construyó mapas 3D de lotes a partir de planos de AutoCAD; el sitio se lee como un plano
-técnico. El hero tiene curvas de nivel que se apartan del cursor sobre una cuadrícula de plano,
-los proyectos son "lotes" de una manzana, la experiencia es una "ruta" con paradas y el stack es
-la "leyenda". Mantiene los colores del CV (azul marino y gris azulado) para que quien recibe el
-PDF reconozca la marca. Elegida por Daniel en diciembre de 2026 (maqueta B del lienzo de diseño).
+El sitio se lee como el historial de un repositorio: el nombre en grande, un `git log` que se
+escribe solo, los proyectos como filas de un listado y la carrera como un registro de cambios
+(cada empleo es una versión, v1.0 → v6.0). No depende de ningún proyecto concreto: el tema es el
+oficio de programar. Elegida por Daniel en diciembre de 2026 (propuesta A del lienzo de diseño),
+en reemplazo de "Plano y territorio", que estaba atado al proyecto de mapas 3D.
 
-La metáfora vive en la estructura (bordes de parcela, rombos, línea punteada, cuadrícula), no en
-adornos. No se usa el kit genérico de "dev portfolio": fondo casi negro, glassmorphism,
-degradados azul-morado, brillos en las tarjetas. La cuadrícula de fondo solo va en el hero.
+Minimalista: papel cálido, tinta casi negra, un solo acento ámbar y líneas de 1 px. Nada del kit
+genérico de "dev portfolio": degradados azul-morado, glassmorphism, brillos en tarjetas.
 
 ### Color
 
 Los tokens viven en `app/assets/css/main.css` como variables CSS y se exponen a Tailwind con
-`@theme inline` (clases `bg-paper`, `text-ink`, `text-muted`, `border-rule`, `bg-band`,
-`text-band-ink`, `text-band-muted`, `bg-accent`, `text-accent-ink`, `bg-surface`).
+`@theme inline` (`bg-paper`, `bg-surface`, `bg-slot`, `text-ink`, `text-body`, `text-muted`,
+`border-rule`, `bg-accent`, `text-accent-ink`).
 
-| Token          | Claro     | Oscuro    | Uso                                                   |
-|----------------|-----------|-----------|-------------------------------------------------------|
-| `--band`       | `#14284A` | `#0A1730` | Franjas azul marino: hero, cabeceras de página, contacto |
-| `--band-ink`   | `#F3F6FA` | `#F3F6FA` | Texto sobre la franja                                 |
-| `--band-muted` | `#B9C6D8` | `#B9C6D8` | Texto secundario sobre la franja                      |
-| `--paper`      | `#EEF2F7` | `#0F1F3A` | Fondo general (el gris azulado del CV)                |
-| `--surface`    | `#FFFFFF` | `#13264A` | Sección alterna (Conocimientos), fondos de imagen     |
-| `--ink`        | `#0E1A2B` | `#E6ECF4` | Texto principal                                       |
-| `--muted`      | `#5B6B82` | `#93A3BA` | Texto secundario, fechas, metadatos                   |
-| `--rule`       | `#C9D3E0` | `#2A3D5E` | Líneas divisorias y bordes                            |
-| `--accent`     | `#E9A23B` | `#E9A23B` | Acento único: botón principal, subrayado de enlaces, foco |
-| `--accent-ink` | `#8A5300` | `#E9A23B` | Ámbar como color de texto (hover de enlaces, viñetas) |
-- El ámbar marca lo que se puede hacer clic (botones, subrayados, foco) y el estado "en producción /
-  disponible / actual" de los rombos (`lot-marker`): proyecto con demo, empleo actual, disponibilidad.
-  Nunca se usa como decoración.
-- Prohibido: degradados decorativos, `backdrop-blur`, brillos, sombras grises repetidas.
-- Contraste AA verificado: `#E9A23B` sobre `--paper` no llega (≈2:1), por eso como texto se usa
-  `--accent-ink` (`#8A5300`, 5.6:1). El botón principal es ámbar con texto `#0E1A2B` (8:1).
+| Token          | Claro     | Oscuro    | Uso                                                  |
+|----------------|-----------|-----------|------------------------------------------------------|
+| `--paper`      | `#F6F5F1` | `#121418` | Fondo general                                        |
+| `--surface`    | `#FFFFFF` | `#1A1D23` | Tarjetas, terminal, hover de filas                   |
+| `--slot`       | `#ECEAE3` | `#23262D` | Fondo de imágenes y de la imagen por defecto         |
+| `--ink`        | `#16181D` | `#ECEAE3` | Texto principal, botón principal, cabecera del CV    |
+| `--body`       | `#3D414B` | `#B9BCC4` | Párrafos                                             |
+| `--muted`      | `#5F6470` | `#8E939E` | Metadatos, fechas, stack                             |
+| `--rule`       | `#DAD8D0` | `#2A2D34` | Líneas divisorias, bordes, grafo de fondo            |
+| `--accent`     | `#E9A23B` | `#E9A23B` | Acento único: subrayados, foco, punto de estado, versión actual |
+| `--accent-ink` | `#8A5300` | `#E9A23B` | Ámbar como texto (hashes, "+" del registro, hover)   |
+
+- El ámbar marca lo interactivo (subrayados, foco, sombra de los botones al pasar el cursor) y el
+  estado "disponible / versión actual". Nunca como relleno decorativo.
+- Nunca colores fijos para fondos o textos en componentes: siempre tokens, para que el modo
+  oscuro funcione (un `#fff` fijo en un hover rompe el modo oscuro).
+- Contraste: `#E9A23B` sobre papel no llega a AA como texto; para texto se usa `--accent-ink`.
 
 ### Tipografía
 
-Una sola familia con dos anchos: **Archivo** (variable con ejes `wght` y `wdth`). El subconjunto
-latino está en `public/fonts/` (licencia OFL) y se precarga desde `nuxt.config.ts`.
-
-- Display: utilidad `type-display` (ancho 125 %, peso 800) para el nombre y los títulos de sección;
-  `section-title` aplica además el tamaño. Los títulos menores (empresa, proyecto) usan peso 700 y ancho 110 %.
-- Texto: Archivo con ancho normal, peso 400/500 y `line-height: 1.6`.
-- Escala (ratio 1.25): 14 · 16 · 20 · 25 · 31 · 39 · 49 · 61 px. El hero muestra `displayName`
-  (una palabra por línea) con `clamp(4rem, 8.5vw, 7.5rem)`; los títulos de sección usan `plan-title`
-  (`clamp(2.75rem, 6vw, 5rem)`).
-- Longitud de línea del texto: máximo `68ch`.
-- Sin mayúsculas sostenidas en etiquetas, sin "eyebrows" sobre los títulos, sin monoespaciada
-  para metadatos y sin resaltar una sola palabra del titular con color.
+- **Instrument Sans** (400–700) para todo el texto y los titulares, y **JetBrains Mono**
+  (400–500) para metadatos: fechas, stack, hashes, etiquetas de versión, pie. Ambas en
+  `public/fonts/` (OFL) y precargadas desde `nuxt.config.ts`. Utilidad `meta` = mono 13 px muted.
+- Nombre del hero: `clamp(4.5rem, 14vw, 10.5rem)`, peso 700, `letter-spacing: -0.05em`, con
+  margen derecho para que no se corte la última letra. Títulos de sección: `section-title` (32 px,
+  600). Títulos de página: `type-display`.
+- Texto con `line-height` 1.6 y como máximo `68ch`. Sin mayúsculas sostenidas ni "eyebrows".
 
 ### Layout
 
-Alineado a la izquierda, `max-width: 72rem` (`.wrap`).
+Contenedor `.wrap` de 70 rem (1120 px). Orden de la portada:
 
-```
-┌──────────────────────────────────────────────────────────┐
-│ PAPER + cuadrícula 120 px + curvas de nivel (interactivas)│  ← hero
-│ ◆ Disponible · Lima, Perú · 12°02′ S 77°01′ O            │
-│ Daniel                                                   │
-│ Ponce   (displayName)        ◆ Lote 01   ◆ Lote 02       │
-│                                   ( avatar )  ◆ Estás aquí│
-│                              ◆ Lote 03   ◆ Lote 04       │
-│ Desarrollador Full Stack. {tagline}                      │
-│ [Recorrer proyectos] (btn-ink)  [Escribirme] (btn-ghost) │
-│ ──────────────────────────────────────────────────────── │
-│ Escala 1 : 5 años · 6 empresas      Kia Perú · Plaza Vea…│
-├──────────────────────────────────────────────────────────┤
-│ Plano de proyectos             intro + Ver todos         │
-│ ┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓  ← parcelas 2×2 con  │
-│ ┃◆ Lote 01  área ┃◆ Lote 02  área ┃    borde de 2 px ink │
-│ ┃ [captura 16:9] ┃ [captura 16:9] ┃    (ProjectLot)      │
-│ ┃ Título · texto ┃ ...            ┃                      │
-├──────────────────────────────────────────────────────────┤
-│ BAND  La ruta                    intro + logro           │
-│ ┆◆ periodo / empresa / rol     resumen                    │  ← cronología real, línea punteada
-├──────────────────────────────────────────────────────────┤
-│ Leyenda técnica: tabla de definiciones (3 columnas)       │
-│ Formación … · Ver certificados                           │
-├──────────────────────────────────────────────────────────┤
-│ SURFACE + curvas suaves   ◆ Estás aquí. ¿Siguiente lote? │
-│ dmep17@gmail.com (enorme, enlace)   GitHub  LinkedIn      │
-└──────────────────────────────────────────────────────────┘
-```
+1. Cabecera translúcida y fija: `daniel ponce` · Proyectos · Registro · CV · idioma · tema.
+2. Hero sobre el grafo de git (`HomeGitGraph`): estado con punto ámbar (mono), nombre enorme,
+   tarjeta del avatar con `autor`/`github` en mono, rol + `tagline`, `intro`, botones
+   "Ver proyectos" (`btn-ink`) y "Escribirme" (`btn-ghost`), y la terminal con `commits`.
+3. Proyectos: filas `ProjectRow` (miniatura 200 px · título + área · año · descripción · stack).
+   Toda la fila es un enlace (`::after` del título). Sin captura → `ProjectPlaceholder`.
+4. Registro de cambios (`#registro`): acordeón de versiones, la actual abierta y en ámbar.
+5. Stack: grupos de `skills` en tres columnas, formación y enlace a certificados.
+6. Contacto: correo grande + "Copiar", GitHub, LinkedIn y CV.
 
-- Los proyectos con `archived: true` (ejercicios de estudio) no tienen página de detalle ni entran
-  al sitemap: aparecen al final de `/projects` en la lista breve "Prácticas".
-- Los proyectos destacados son lotes numerados ("Lote 01"): el número es su posición en la manzana
-  (orden de `order`), no un ranking. En `/projects` siguen las filas (`ProjectRow`).
-- Un proyecto sin captura muestra `ProjectLotPlan` (manzana de lotes ilustrada).
-- La experiencia es una secuencia real: rombo ámbar en el empleo actual.
-- Radio de borde jerárquico: 0 en secciones y parcelas, 6 px en botones.
+- Los proyectos con `archived: true` no tienen página de detalle ni entran al sitemap: van al
+  final de `/projects` en "Prácticas".
+- Radios: 4–6 px en tarjetas, imágenes y botones; 0 en secciones.
 
-### Movimiento
+### Movimiento e interacción
 
-- Un solo momento orquestado: al cargar, las curvas de nivel del hero se trazan (`HomeContours draw`).
-- Respuesta al cursor: las curvas del hero se apartan del puntero (solo con ratón fino y sin
-  "reducir movimiento"), y las parcelas cambian a `bg-surface` al pasar el cursor.
-- Nada de animaciones al hacer scroll, `shimmer` ni zoom en las imágenes.
-- Transiciones solo como respuesta a acciones (menú, cambio de tema, foco).
+- Al cargar: el nombre sube palabra por palabra y el `git log` se escribe línea a línea.
+- Grafo de fondo: ramas que salen de `main`, reciben commits y vuelven con merge (generado con
+  semilla fija, mosaico de 1600×1200 que sube en 90 s). Solo cubre cabecera y hero y termina
+  difuminado; un brillo ámbar de 200 px sigue al cursor.
+- Hover: filas a `bg-surface` con la miniatura levantada y una flecha; botones suben 2 px con
+  sombra ámbar; subrayado de la navegación que se dibuja; avatar que gira 2°.
+- **Bit** (`SiteBit`, en el layout): mascota que pasea por el borde inferior, sigue el cursor con
+  la mirada y saluda al hacer clic. Sin juego. Oculta en móvil, en impresión y quieta con
+  "reducir movimiento". Sus frases están en `i18n` (`bit.hello`, `bit.poke`).
 - Respetar siempre `prefers-reduced-motion: reduce`.
 
 ## Redacción
@@ -163,28 +136,17 @@ impresión A4 (botón "Descargar PDF" → `window.print()`); el PDF de `docs/` n
   componentes. El contenido en inglés vive en `content/en/` con los mismos nombres de archivo y slugs,
   en las colecciones `*_en`; `useLocalizedCollection()` (`app/composables/usePortfolio.ts`) elige la
   colección. Al agregar un proyecto o empleo, crear también su versión en `content/en/`. Los
-  certificados son los mismos en ambos idiomas. Los enlaces internos usan `useLocalePath()`, y las
-  fechas, `formatMonth`/`formatPeriod`/`formatDay` con el `locale` activo.
-- En móvil, la navegación oculta "Inicio" (el logo lleva al inicio) para que quepan el selector de
-  idioma y el de tema en 360 px.
-
-- Utilidades propias en `main.css`: `type-display`, `section-title`, `plan-title`, `link`,
-  `btn-primary`, `btn-ghost`, `btn-ink`, `lot-marker` (rombo; el fondo lo pone quien lo usa),
-  `plan-grid` (cuadrícula del hero) y el contenedor `.wrap`.
-- Retrato: `public/projects/avatar.png` es una ilustración (sin foto real) con fondo transparente.
-  En `xl` va en un círculo en la cima de las curvas con la etiqueta "Estás aquí"; en pantallas
-  menores, un círculo de 96 px sobre el texto. Para cambiarla, basta reemplazar ese archivo
-  (cuadrado, cabeza y hombros, fondo transparente, ≥ 800 px).
-- Mapa del hero (solo `xl`): una capa `.map-plane` con `container-type: size` reproduce el encuadre
-  `slice` del SVG, así el avatar (cima, 1040×470) y los lotes caen siempre sobre las curvas. Los
-  proyectos destacados se ubican en los cuatro lugares de `spots` en `Hero.vue` (coordenadas del
-  viewBox); `side: "left"` pone la etiqueta a la izquierda para no salirse por la derecha.
-- `HomeContours` genera las curvas en SVG (viewBox 1440×900, `slice`); el color sale de `currentColor`.
-- Textos del hero desde `content/profile.yml` (`displayName`, `tagline`, `coordinates`, `availability`); el resumen
-  de cada empleo en `summary` y el tipo de proyecto en `area`.
+  enlaces internos usan `useLocalePath()`, y las fechas, `formatMonth`/`formatPeriod`/`formatDay`.
+- En móvil, la navegación oculta "Registro" para que quepan el idioma y el tema en 360 px.
+- Utilidades propias en `main.css`: `type-display`, `section-title`, `meta`, `link`, `btn-ink`,
+  `btn-ghost`, `btn-primary`, `status-dot` y el contenedor `.wrap`.
+- Textos del hero desde `content/profile.yml`: `displayName`, `tagline`, `intro`, `availability` y
+  `commits` (líneas del `git log`, de la más reciente a la más antigua; mensajes reales, sin cifras
+  inventadas). La versión de cada empleo se calcula por su orden (`start` descendente).
+- Retrato: `public/projects/avatar.png` (ilustración con fondo transparente, cuadrada, ≥ 800 px).
+- El hero sube bajo la cabecera (`-mt-[4.5rem] pt-[4.5rem]`) para que el grafo se vea continuo.
+  Los colores del grafo llegan al mosaico de `<use>` por herencia y variables CSS.
 - `.project-content` está fuera de las capas de Tailwind a propósito: los estilos de `prose` viven
   en la capa `utilities` y ganarían a cualquier regla en `components`.
 - El Markdown de un proyecto no repite lo que ya muestra la cabecera (título, descripción, demo,
-  captura principal ni badges de stack): eso sale del frontmatter.
-- Probado en 1440 px y 390 px, modo claro y oscuro, con navegación por teclado.
-
+  captura principal ni stack): eso sale del frontmatter.

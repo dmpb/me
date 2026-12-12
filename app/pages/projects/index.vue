@@ -3,21 +3,15 @@
     <UiPageHero :title="t('projects.pageTitle')" :description="t('projects.pageDescription')" />
     <section class="py-12 md:py-16" :aria-label="t('projects.listLabel')">
       <div class="wrap">
-        <div class="border-t border-rule">
-          <ProjectRow
-            v-for="project in main"
-            :key="project.slug"
-            :project="project"
-            heading-tag="h2"
-            thumbnail
-          />
+        <div class="border-b border-rule md:-mx-5">
+          <ProjectRow v-for="project in main" :key="project.slug" :project="project" heading-tag="h2" links />
         </div>
       </div>
     </section>
 
     <section v-if="practice.length" class="pb-16 md:pb-24" aria-labelledby="practice-title">
       <div class="wrap">
-        <h2 id="practice-title" class="text-[1.25rem] font-bold" style="font-stretch: 110%">{{ t("projects.practice") }}</h2>
+        <h2 id="practice-title" class="text-[1.375rem] font-semibold">{{ t("projects.practice") }}</h2>
         <p class="mt-1 max-w-[60ch] text-[0.9375rem] text-muted">
           {{ t("projects.practiceIntro") }}
         </p>
@@ -27,7 +21,7 @@
             :key="project.slug"
             class="grid gap-2 border-b border-rule py-4 text-[0.9375rem] md:grid-cols-[14rem_minmax(0,1fr)_auto] md:items-baseline md:gap-10"
           >
-            <h3 class="font-bold">{{ project.title }}</h3>
+            <h3 class="font-semibold">{{ project.title }}</h3>
             <p class="max-w-[60ch] text-muted">{{ project.description }}</p>
             <ProjectLinks :project="project" :detail="false" class="md:justify-end" />
           </li>

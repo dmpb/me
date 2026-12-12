@@ -4,7 +4,7 @@
       :href="src"
       target="_blank"
       rel="noopener noreferrer"
-      class="block overflow-hidden rounded-xl border border-rule bg-surface"
+      class="block overflow-hidden rounded-md border border-rule bg-surface"
     >
       <NuxtImg
         format="webp"

@@ -1,13 +1,8 @@
 <template>
   <div v-if="profile">
-    <HomeHero :profile="profile" :companies="experience?.length ?? 0" :projects="featuredProjects" />
-    <HomeProjects v-if="featuredProjects.length" :projects="featuredProjects" />
-    <HomeExperience
-      v-if="experience?.length"
-      :experience="experience"
-      :years="profile.yearsOfExperience"
-      :achievement="profile.achievements[0]"
-    />
+    <HomeHero :profile="profile" />
+    <HomeProjects v-if="featuredProjects.length" :projects="featuredProjects" :total="projects?.length ?? 0" />
+    <HomeExperience v-if="experience?.length" :experience="experience" />
     <HomeSkills v-if="skills?.length" :skills="skills" :education="profile.education" />
     <HomeContact :email="profile.email" :links="profile.links" />
   </div>

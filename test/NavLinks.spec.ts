@@ -6,11 +6,8 @@ describe("NavLinks", () => {
     const wrapper = await mountSuspended(NavLinks);
     const links = wrapper.findAll('[data-test="link"]');
 
-    expect(links.map((link) => link.text())).toEqual([
-      "Inicio",
-      "Proyectos",
-      "Certificados",
-    ]);
+    expect(links.map((link) => link.text())).toEqual(["Proyectos", "Registro", "CV"]);
+    expect(links[1]!.attributes("href")).toMatch(/#registro$/);
   });
 
   it("enlaza a la versión en inglés de la página actual", async () => {

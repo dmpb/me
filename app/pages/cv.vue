@@ -5,18 +5,18 @@
         <p class="max-w-[60ch] text-[0.9375rem] text-muted">
           {{ t("cv.intro") }}
         </p>
-        <button type="button" class="btn-primary" data-test="print" @click="print">
+        <button type="button" class="btn-ink" data-test="print" @click="print">
           <UiIcon name="download" :size="16" /> {{ t("cv.download") }}
         </button>
       </div>
 
       <article class="cv-sheet border border-rule bg-surface print:border-0">
-        <header class="bg-band px-8 py-8 text-band-ink md:px-10">
+        <header class="bg-ink px-8 py-8 text-paper md:px-10">
           <h1 class="type-display text-[2.25rem] leading-none md:text-[2.75rem]">
             {{ profile.name }} {{ profile.lastName }}
           </h1>
           <p class="mt-3 text-lg font-semibold">{{ profile.role }}</p>
-          <p class="mt-3 max-w-[72ch] text-[0.9375rem] text-band-muted">{{ profile.summary }}</p>
+          <p class="mt-3 max-w-[72ch] text-[0.9375rem] opacity-80">{{ profile.summary }}</p>
         </header>
 
         <div class="grid md:grid-cols-[15rem_minmax(0,1fr)] print:grid-cols-[13.5rem_minmax(0,1fr)]">
@@ -39,7 +39,7 @@
               <h2 id="cv-skills" class="cv-heading">{{ t("cv.skills") }}</h2>
               <dl class="mt-3 flex flex-col gap-3 text-sm">
                 <div v-for="skill in skills" :key="skill.group">
-                  <dt class="font-bold">{{ skill.group }}</dt>
+                  <dt class="font-semibold">{{ skill.group }}</dt>
                   <dd class="text-muted">{{ skill.items.join(", ") }}</dd>
                 </div>
               </dl>
@@ -49,11 +49,11 @@
               <h2 id="cv-education" class="cv-heading">{{ t("cv.education") }}</h2>
               <ul class="mt-3 flex flex-col gap-2 text-sm">
                 <li v-for="item in profile.education" :key="item.title">
-                  <span class="font-bold">{{ item.title }}</span><br />
+                  <span class="font-semibold">{{ item.title }}</span><br />
                   <span class="text-muted">{{ item.institution }} · {{ formatMonth(item.date, locale) }}</span>
                 </li>
                 <li v-for="cert in certificates" :key="cert.id">
-                  <span class="font-bold">{{ cert.title }}</span><br />
+                  <span class="font-semibold">{{ cert.title }}</span><br />
                   <span class="text-muted">{{ cert.issuer }} · {{ formatMonth(cert.date.slice(0, 7), locale) }}</span>
                 </li>
               </ul>
@@ -75,7 +75,7 @@
               <ol class="mt-4 flex flex-col gap-6">
                 <li v-for="job in experience" :key="job.id" class="cv-block">
                   <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <h3 class="font-bold" style="font-stretch: 110%">{{ job.company }}</h3>
+                    <h3 class="font-semibold">{{ job.company }}</h3>
                     <p class="text-sm tabular-nums text-muted">{{ formatPeriod(job.start, job.end, locale) }}</p>
                   </div>
                   <p class="text-sm text-muted">
@@ -92,7 +92,7 @@
               <h2 id="cv-projects" class="cv-heading">{{ t("cv.projects") }}</h2>
               <ul class="mt-4 flex flex-col gap-4">
                 <li v-for="project in featured" :key="project.slug" class="cv-block text-sm">
-                  <h3 class="text-base font-bold" style="font-stretch: 110%">
+                  <h3 class="text-base font-semibold">
                     {{ project.title }}<template v-if="project.year">
                       <span class="font-normal text-muted"> · {{ project.year }}</span></template>
                   </h3>
@@ -146,8 +146,8 @@ useSiteSeo({
 <style scoped>
 .cv-heading {
   font-size: 0.8125rem;
-  font-weight: 800;
-  font-stretch: 118%;
+  font-family: var(--font-mono);
+  font-weight: 500;
   color: var(--ink);
   padding-bottom: 0.375rem;
   border-bottom: 2px solid var(--ink);
@@ -170,8 +170,8 @@ useSiteSeo({
   top: 0.55em;
   width: 0.375rem;
   height: 0.375rem;
-  border: 1.5px solid var(--accent-ink);
-  transform: rotate(45deg);
+  border-radius: 9999px;
+  background: var(--accent);
 }
 
 @media print {

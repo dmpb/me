@@ -2,10 +2,10 @@
   <div class="flex min-h-screen flex-col">
     <a href="#contenido" class="skip-link print:hidden">{{ t("layout.skip") }}</a>
 
-    <header class="sticky top-0 z-50 border-b border-rule bg-paper/90 backdrop-blur-sm print:hidden">
-      <div class="wrap flex h-16 items-center justify-between gap-4">
-        <NuxtLink :to="localePath('/')" class="type-display text-lg tracking-tight" :aria-label="t('nav.homeAria')">
-          Daniel Ponce
+    <header class="site-header sticky top-0 z-50 border-b border-rule print:hidden">
+      <div class="wrap flex h-[4.5rem] items-center justify-between gap-4">
+        <NuxtLink :to="localePath('/')" class="text-lg font-bold" :aria-label="t('nav.homeAria')">
+          daniel ponce
         </NuxtLink>
         <NavLinks />
       </div>
@@ -15,8 +15,8 @@
       <slot />
     </main>
 
-    <footer class="border-t border-rule py-8 text-sm text-muted print:hidden">
-      <div class="wrap flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+    <footer class="py-8 print:hidden">
+      <div class="wrap meta flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <p>© {{ year }} Daniel Marcelo Espinoza Ponce</p>
         <p>
           {{ t("layout.builtWith") }}
@@ -26,6 +26,10 @@
         </p>
       </div>
     </footer>
+
+    <ClientOnly>
+      <SiteBit />
+    </ClientOnly>
   </div>
 </template>
 
@@ -47,8 +51,13 @@ useHead({ htmlAttrs: { lang: () => (locale.value === "en" ? "en" : "es") } });
   padding: 0.5rem 1rem;
   border-radius: 6px;
   background: var(--accent);
-  color: #0e1a2b;
+  color: #16181d;
   font-weight: 600;
+}
+/* Translúcida para que el grafo del hero se vea continuo detrás de la cabecera. */
+.site-header {
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  backdrop-filter: blur(6px);
 }
 .skip-link:focus {
   top: 1rem;

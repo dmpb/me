@@ -1,10 +1,10 @@
 <template>
   <nav :aria-label="t('nav.label')">
-    <ul class="flex items-center gap-2.5 text-[0.875rem] font-medium sm:gap-7 sm:text-[0.95rem]">
-      <!-- En móvil, "Inicio" se oculta: el logo ya lleva al inicio. -->
-      <li v-for="link in links" :key="link.to" :class="{ 'max-sm:hidden': link.to === '/' }">
+    <ul class="flex items-center gap-3.5 text-[0.875rem] sm:gap-7 sm:text-[0.9375rem]">
+      <!-- En móvil, "Registro" se oculta para que quepan el idioma y el tema en 360 px. -->
+      <li v-for="link in links" :key="link.to" :class="{ 'max-sm:hidden': link.hash }">
         <NuxtLink
-          :to="localePath(link.to)"
+          :to="link.hash ? { path: localePath(link.to), hash: link.hash } : localePath(link.to)"
           class="nav-link"
           :class="{ 'is-active': isActive(link.to) }"
           :aria-current="isActive(link.to) ? 'page' : undefined"
@@ -17,7 +17,7 @@
         <NuxtLink
           :to="switchLocalePath(otherLocale)"
           :hreflang="otherLocale"
-          class="nav-link"
+          class="nav-link text-muted"
           :aria-label="t('nav.switchLocale')"
           :title="t('nav.switchLocale')"
           data-test="locale"
@@ -43,10 +43,10 @@
 <script setup lang="ts">
 import type { IconName } from "~/components/ui/Icon.vue";
 
-const links = [
-  { to: "/", key: "nav.home" },
+const links: { to: string; key: string; hash?: string }[] = [
   { to: "/projects", key: "nav.projects" },
-  { to: "/certificates", key: "nav.certificates" },
+  { to: "/", key: "nav.registry", hash: "#registro" },
+  { to: "/cv", key: "nav.cv" },
 ];
 
 const { t, locale } = useI18n();
@@ -56,8 +56,9 @@ const otherLocale = computed(() => (locale.value === "en" ? "es" : "en"));
 
 const route = useRoute();
 const isActive = (to: string) => {
+  if (to === "/") return false;
   const path = localePath(to);
-  return to === "/" ? route.path === path : route.path === path || route.path.startsWith(`${path}/`);
+  return route.path === path || route.path.startsWith(`${path}/`);
 };
 
 const { theme, applyTheme, initTheme } = useTheme();
@@ -77,33 +78,36 @@ const cycleTheme = () => {
 </script>
 
 <style scoped>
+/* Subrayado ámbar que se dibuja de izquierda a derecha al pasar el cursor. */
 .nav-link {
-  color: var(--muted);
   padding-block: 0.25rem;
-  border-bottom: 2px solid transparent;
-  transition: color 150ms ease, border-color 150ms ease;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat;
+  transition: background-size 250ms ease, color 150ms ease;
 }
-.nav-link:hover {
-  color: var(--ink);
-}
+.nav-link:hover,
 .nav-link.is-active {
   color: var(--ink);
-  border-bottom-color: var(--accent);
+  background-size: 100% 2px;
 }
 
 .theme-toggle {
   display: inline-flex;
-  height: 2.25rem;
-  width: 2.25rem;
+  height: 2.75rem;
+  width: 2.75rem;
   align-items: center;
   justify-content: center;
   border-radius: 6px;
-  color: var(--muted);
+  color: var(--ink);
   border: 1px solid var(--rule);
-  transition: color 150ms ease, border-color 150ms ease;
+  transition: border-color 150ms ease;
 }
 .theme-toggle:hover {
-  color: var(--ink);
-  border-color: var(--muted);
+  border-color: var(--accent);
+}
+.theme-toggle :deep(svg) {
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.theme-toggle:hover :deep(svg) {
+  transform: rotate(40deg);
 }
 </style>

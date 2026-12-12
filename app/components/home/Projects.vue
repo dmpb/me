@@ -1,17 +1,14 @@
 <template>
-  <section id="proyectos" class="wrap py-20 md:py-30" aria-labelledby="projects-title">
-    <div class="mb-14 grid gap-6 md:grid-cols-2 md:items-end md:gap-18">
-      <h2 id="projects-title" class="type-display plan-title">{{ t("projects.title") }}</h2>
-      <div class="text-[1.0625rem] text-muted">
-        <p>{{ t("projects.intro") }}</p>
-        <NuxtLink :to="localePath('/projects')" class="link mt-3 inline-block font-semibold text-ink">
-          {{ t("projects.all") }}
-        </NuxtLink>
-      </div>
+  <section id="proyectos" class="wrap pb-24 pt-8" aria-labelledby="projects-title">
+    <div class="mb-6 mt-8 flex flex-wrap items-baseline justify-between gap-4">
+      <h2 id="projects-title" class="section-title">{{ t("projects.title") }}</h2>
+      <NuxtLink :to="localePath('/projects')" class="link text-[0.9375rem]">
+        {{ t("projects.all", { count: total }) }}
+      </NuxtLink>
     </div>
 
-    <div class="grid border-l-2 border-t-2 border-ink lg:grid-cols-2">
-      <ProjectLot v-for="(project, index) in projects" :key="project.slug" :project="project" :number="index + 1" />
+    <div class="border-b border-rule md:-mx-5">
+      <ProjectRow v-for="project in projects" :key="project.slug" :project="project" />
     </div>
   </section>
 </template>
@@ -19,7 +16,7 @@
 <script setup lang="ts">
 import type { ProjectsCollectionItem } from "@nuxt/content";
 
-defineProps<{ projects: ProjectsCollectionItem[] }>();
+defineProps<{ projects: ProjectsCollectionItem[]; total: number }>();
 
 const { t } = useI18n();
 const localePath = useLocalePath();

@@ -1,11 +1,11 @@
 <template>
   <NuxtLayout>
-    <section class="bg-band text-band-ink">
+    <section>
       <div class="wrap py-20 md:py-28">
-        <p class="text-band-muted">{{ t("error.label", { code: error.statusCode }) }}</p>
+        <p class="meta">{{ t("error.label", { code: error.statusCode }) }}</p>
         <h1 class="type-display mt-3 text-[2.441rem] md:text-[3.815rem]">{{ title }}</h1>
-        <p class="mt-5 max-w-[52ch] text-lg text-band-muted">{{ description }}</p>
-        <button type="button" class="btn-primary mt-8" @click="clearError({ redirect: localePath('/') })">
+        <p class="mt-5 max-w-[52ch] text-lg text-body">{{ description }}</p>
+        <button type="button" class="btn-ink mt-8" @click="clearError({ redirect: localePath('/') })">
           {{ t("error.back") }}
         </button>
       </div>

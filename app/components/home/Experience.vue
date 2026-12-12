@@ -1,68 +1,88 @@
 <template>
-  <section id="experiencia" class="bg-band text-band-ink" aria-labelledby="experience-title">
-    <div class="wrap py-20 md:py-30">
-      <div class="mb-16 grid gap-6 md:mb-18 md:grid-cols-2 md:items-end md:gap-18">
-        <h2 id="experience-title" class="type-display plan-title">{{ t("experience.title") }}</h2>
-        <p class="text-[1.0625rem] text-band-muted">
-          {{ intro }}
-          <template v-if="achievementText">{{ achievementText }}</template>
-        </p>
-      </div>
+  <section id="registro" class="wrap pb-24 pt-8" aria-labelledby="experience-title">
+    <h2 id="experience-title" class="section-title mt-8">{{ t("experience.title") }}</h2>
+    <p class="mb-10 mt-2 text-muted">{{ t("experience.intro") }}</p>
 
-      <ol class="flex flex-col gap-11 border-l-2 border-dashed border-band-muted pl-9">
-        <li
-          v-for="job in experience"
-          :key="job.id"
-          class="relative grid gap-x-12 gap-y-2.5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
+    <!-- Cada empleo es una versión: la más reciente es la mayor. Todo el texto está en el HTML;
+         el acordeón solo muestra u oculta los cambios. -->
+    <ol class="border-b border-rule">
+      <li v-for="(job, i) in experience" :key="job.id" class="border-t border-rule">
+        <button
+          :id="`ver-${i}`"
+          type="button"
+          class="version grid w-full grid-cols-[5.5rem_minmax(0,1fr)_1.5rem] gap-4 py-5 text-left md:grid-cols-[7.5rem_minmax(0,1fr)_1.5rem] md:gap-6"
+          :aria-expanded="open === i"
+          :aria-controls="`ver-${i}-changes`"
+          @click="open = open === i ? -1 : i"
         >
-          <span
-            class="lot-marker absolute -left-[2.9rem] top-1 h-4! w-4! border-band-ink!"
-            :class="job.end ? 'bg-band' : 'bg-accent'"
-            aria-hidden="true"
-          ></span>
-          <div>
-            <p class="text-sm tabular-nums text-band-muted">{{ formatPeriod(job.start, job.end, locale) }}</p>
-            <h3 class="mt-1.5 text-[1.4375rem] font-extrabold leading-tight" style="font-stretch: 112%">
-              {{ job.company }}
-            </h3>
-            <p class="mt-1 text-[0.9375rem] text-band-muted">
-              {{ job.role }}<template v-if="job.mode"> · {{ job.mode }}</template>
-            </p>
-          </div>
-          <p class="max-w-[68ch] text-band-ink/90">{{ job.summary ?? job.highlights[0] }}</p>
-        </li>
-      </ol>
-    </div>
+          <span class="font-mono text-sm">
+            <span class="tag" :class="{ 'tag-current': !job.end }">v{{ experience.length - i }}.0</span>
+            <span class="mt-2 block text-muted">{{ formatPeriod(job.start, job.end, locale) }}</span>
+            <span v-if="!job.end" class="sr-only">, {{ t("experience.current") }}</span>
+          </span>
+          <span>
+            <span class="block text-lg font-semibold">{{ job.company }} · {{ job.role }}</span>
+            <span v-if="job.summary" class="mt-1.5 block max-w-[68ch] text-body">{{ job.summary }}</span>
+          </span>
+          <span class="icon block h-6 w-6 self-start text-center font-mono text-[1.375rem] leading-none text-accent-ink" :class="{ 'is-open': open === i }" aria-hidden="true">+</span>
+        </button>
+        <ul
+          v-show="open === i"
+          :id="`ver-${i}-changes`"
+          class="changes mb-6 flex flex-col gap-2 rounded-md border border-rule bg-surface px-5 py-4 text-[0.9375rem] text-body md:ml-36"
+          :aria-labelledby="`ver-${i}`"
+        >
+          <li v-for="item in job.highlights" :key="item">
+            <span class="font-mono text-accent-ink" aria-hidden="true">+ </span>{{ item }}
+          </li>
+        </ul>
+      </li>
+    </ol>
   </section>
 </template>
 
 <script setup lang="ts">
 import type { ExperienceCollectionItem } from "@nuxt/content";
 
-const props = defineProps<{
-  experience: ExperienceCollectionItem[];
-  years: number;
-  achievement?: { title: string; detail?: string };
-}>();
+defineProps<{ experience: ExperienceCollectionItem[] }>();
 
 const { t, locale } = useI18n();
 
-const words: Record<string, string[]> = {
-  es: ["cero", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez"],
-  en: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
-};
-const inWords = (n: number) => (words[locale.value] ?? words.es!)[n] ?? String(n);
-
-const achievementText = computed(() => {
-  const a = props.achievement;
-  if (!a) return "";
-  return a.detail ? `${a.title} ${t("experience.of")} ${a.detail}.` : `${a.title}.`;
-});
-
-const intro = computed(() => {
-  const count = props.experience.length;
-  const stops = `${inWords(count)} ${t(count === 1 ? "experience.stop" : "experience.stops")}`;
-  const text = t("experience.intro", { stops, years: inWords(props.years) });
-  return text.charAt(0).toUpperCase() + text.slice(1);
-});
+// La versión actual empieza abierta.
+const open = ref(0);
 </script>
+
+<style scoped>
+.version:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.tag {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+.tag-current {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #16181d;
+}
+
+.icon {
+  transition: transform 250ms ease;
+}
+.icon.is-open {
+  transform: rotate(45deg);
+}
+
+.changes {
+  animation: open 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+</style>
