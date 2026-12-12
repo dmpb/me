@@ -1,16 +1,19 @@
 {
   "nav": {
     "label": "Main",
-    "home": "Home",
     "projects": "Projects",
-    "certificates": "Certificates",
     "cv": "CV",
     "homeAria": "Daniel Ponce, home",
     "theme": "Theme: {name}. Change theme",
     "themeTitle": "Theme: {name}",
-    "themes": { "light": "light", "dark": "dark", "system": "system" },
+    "themes": {
+      "light": "light",
+      "dark": "dark",
+      "system": "system"
+    },
     "switchLocale": "Leer en español",
-    "switchLocaleShort": "ES"
+    "switchLocaleShort": "ES",
+    "registry": "Changelog"
   },
   "layout": {
     "skip": "Skip to content",
@@ -19,19 +22,17 @@
   },
   "hero": {
     "avatarAlt": "Illustration of {name}",
-    "here": "You are here",
-    "lot": "Lot {number}",
     "available": "Available",
-    "browse": "Explore projects",
+    "browse": "See projects",
     "write": "Email me",
     "cv": "View CV",
-    "scale": "Scale 1 : {years} years · {companies} companies",
-    "workedFor": "I have worked for: "
+    "workedFor": "I have worked for: ",
+    "author": "author",
+    "log": "Change history, as a git log"
   },
   "projects": {
-    "title": "Project plan",
-    "intro": "Each lot is a product I designed and built end to end. The ones marked in amber are live and you can visit them.",
-    "all": "See all projects",
+    "title": "Projects",
+    "all": "See all {count} projects",
     "live": ", live",
     "detail": "View details",
     "demo": "View demo",
@@ -44,7 +45,11 @@
     "otherProjects": "Other projects",
     "prev": "Previous project",
     "next": "Next project",
-    "facts": { "year": "Year", "role": "Role", "outcome": "Outcome" },
+    "facts": {
+      "year": "Year",
+      "role": "Role",
+      "outcome": "Outcome"
+    },
     "pageTitle": "Projects",
     "pageDescription": "Applications I have built, from client systems to personal projects. Each one lists its stack and, when available, the demo or the code.",
     "listLabel": "Project list",
@@ -56,22 +61,19 @@
     "notFound": "Project not found"
   },
   "experience": {
-    "title": "The route",
-    "intro": "{stops} in {years} years, from electronic invoicing to platforms for major brands.",
-    "stop": "stop",
-    "stops": "stops",
-    "years": "years",
-    "of": "at"
+    "title": "Changelog",
+    "intro": "My career, version by version. Open a version to see its changes.",
+    "current": "current version"
   },
   "skills": {
-    "title": "Technical legend",
+    "title": "Stack",
     "education": "Education: {title}, {institution} ({year}).",
     "certificates": "View certificates"
   },
   "contact": {
-    "title": "You are here. Next lot?",
-    "copy": "Copy email",
-    "copied": "Email copied",
+    "title": "Have a project or a role?",
+    "copy": "Copy",
+    "copied": "Copied",
     "copiedLive": "Email copied to clipboard",
     "cv": "View CV"
   },
@@ -110,5 +112,21 @@
     "title": "Something went wrong",
     "text": "Reload the page. If the error persists, go back home.",
     "back": "Back to home"
+  },
+  "bit": {
+    "label": "Bit, the site mascot. Click to say hi",
+    "hello": [
+      "Hi! I'm Bit",
+      "git commit -m \"hi\"",
+      "Want to see a project?",
+      "Compiling…",
+      "Write to Daniel",
+      "0 errors, 0 warnings"
+    ],
+    "poke": [
+      "!",
+      "What was that?",
+      "Logged it"
+    ]
   }
 }

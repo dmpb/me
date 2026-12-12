@@ -14,20 +14,20 @@ export default defineNuxtConfig({
         { rel: "icon", type: "image/svg+xml", href: "/me/favicon.svg" },
         { rel: "icon", type: "image/x-icon", href: "/me/favicon.ico", sizes: "32x32" },
         { rel: "apple-touch-icon", href: "/me/apple-touch-icon.png" },
-        {
+        ...["instrument-sans-latin", "jetbrains-mono-latin"].map((file) => ({
           rel: "preload",
           as: "font",
           type: "font/woff2",
-          href: "/me/fonts/archivo-latin-wdth.woff2",
-          crossorigin: "anonymous",
-        },
+          href: `/me/fonts/${file}.woff2`,
+          crossorigin: "anonymous" as const,
+        })),
       ],
       meta: [
         { charset: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { name: "format-detection", content: "telephone=no" },
         { name: "author", content: "Daniel Marcelo Espinoza Ponce" },
-        { name: "theme-color", content: "#14284a" },
+        { name: "theme-color", content: "#16181d" },
       ],
 
       script: [

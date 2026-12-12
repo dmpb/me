@@ -11,13 +11,13 @@ describe("HomeContact", () => {
 
     const wrapper = await mountSuspended(HomeContact, { props });
     const button = wrapper.get('[data-test="copy-email"]');
-    expect(button.text()).toBe("Copiar correo");
+    expect(button.text()).toBe("Copiar");
 
     await button.trigger("click");
     await flushPromises();
 
     expect(writeText).toHaveBeenCalledWith("correo@example.com");
-    expect(button.text()).toBe("Correo copiado");
+    expect(button.text()).toBe("Copiado");
     expect(wrapper.get('[aria-live="polite"]').text()).toBe("Correo copiado al portapapeles");
 
     vi.unstubAllGlobals();

@@ -1,16 +1,19 @@
 {
   "nav": {
     "label": "Principal",
-    "home": "Inicio",
     "projects": "Proyectos",
-    "certificates": "Certificados",
     "cv": "CV",
     "homeAria": "Daniel Ponce, inicio",
     "theme": "Tema: {name}. Cambiar tema",
     "themeTitle": "Tema: {name}",
-    "themes": { "light": "claro", "dark": "oscuro", "system": "del sistema" },
+    "themes": {
+      "light": "claro",
+      "dark": "oscuro",
+      "system": "del sistema"
+    },
     "switchLocale": "Read in English",
-    "switchLocaleShort": "EN"
+    "switchLocaleShort": "EN",
+    "registry": "Registro"
   },
   "layout": {
     "skip": "Saltar al contenido",
@@ -19,19 +22,17 @@
   },
   "hero": {
     "avatarAlt": "Ilustración de {name}",
-    "here": "Estás aquí",
-    "lot": "Lote {number}",
     "available": "Disponible",
-    "browse": "Recorrer proyectos",
+    "browse": "Ver proyectos",
     "write": "Escribirme",
     "cv": "Ver CV",
-    "scale": "Escala 1 : {years} años · {companies} empresas",
-    "workedFor": "He trabajado para: "
+    "workedFor": "He trabajado para: ",
+    "author": "autor",
+    "log": "Historial de cambios, en formato git log"
   },
   "projects": {
-    "title": "Plano de proyectos",
-    "intro": "Cada lote es un producto que diseñé y construí completo. Los marcados en ámbar están en producción y puedes visitarlos.",
-    "all": "Ver todos los proyectos",
+    "title": "Proyectos",
+    "all": "Ver los {count} proyectos",
     "live": ", en producción",
     "detail": "Ver detalle",
     "demo": "Ver demo",
@@ -44,7 +45,11 @@
     "otherProjects": "Otros proyectos",
     "prev": "Proyecto anterior",
     "next": "Siguiente proyecto",
-    "facts": { "year": "Año", "role": "Rol", "outcome": "Resultado" },
+    "facts": {
+      "year": "Año",
+      "role": "Rol",
+      "outcome": "Resultado"
+    },
     "pageTitle": "Proyectos",
     "pageDescription": "Aplicaciones que he construido, desde sistemas para clientes hasta proyectos personales. Cada una incluye su stack y, cuando existe, la demo o el código.",
     "listLabel": "Lista de proyectos",
@@ -56,22 +61,19 @@
     "notFound": "Proyecto no encontrado"
   },
   "experience": {
-    "title": "La ruta",
-    "intro": "{stops} en {years} años, de la facturación electrónica a plataformas para grandes marcas.",
-    "stop": "parada",
-    "stops": "paradas",
-    "years": "años",
-    "of": "de"
+    "title": "Registro de cambios",
+    "intro": "Mi carrera, versión por versión. Abre una versión para ver sus cambios.",
+    "current": "versión actual"
   },
   "skills": {
-    "title": "Leyenda técnica",
+    "title": "Stack",
     "education": "Formación: {title}, {institution} ({year}).",
     "certificates": "Ver certificados"
   },
   "contact": {
-    "title": "Estás aquí. ¿Siguiente lote?",
-    "copy": "Copiar correo",
-    "copied": "Correo copiado",
+    "title": "¿Tienes un proyecto o un puesto?",
+    "copy": "Copiar",
+    "copied": "Copiado",
     "copiedLive": "Correo copiado al portapapeles",
     "cv": "Ver CV"
   },
@@ -110,5 +112,21 @@
     "title": "Algo salió mal",
     "text": "Recarga la página. Si el error continúa, vuelve al inicio.",
     "back": "Volver al inicio"
+  },
+  "bit": {
+    "label": "Bit, la mascota del sitio. Haz clic para saludarlo",
+    "hello": [
+      "¡Hola! Soy Bit",
+      "git commit -m \"hola\"",
+      "¿Vemos un proyecto?",
+      "Compilando…",
+      "Escríbele a Daniel",
+      "0 errores, 0 warnings"
+    ],
+    "poke": [
+      "!",
+      "¿Qué fue eso?",
+      "Anotado en el log"
+    ]
   }
 }

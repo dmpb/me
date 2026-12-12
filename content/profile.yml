@@ -2,11 +2,9 @@ name: Daniel Marcelo
 lastName: Espinoza Ponce
 displayName: Daniel Ponce
 role: Desarrollador Full Stack
-tagline: >-
-  Trazo sistemas web completos: del requerimiento al servidor, del plano de AutoCAD al
-  mapa interactivo.
+tagline: Construyo sistemas web completos, del requerimiento a producción.
+intro: Cinco años con Laravel, Vue, React, Next.js y NestJS, desplegando en AWS, Azure y DigitalOcean.
 location: Lima, Perú
-coordinates: 12°02′ S 77°01′ O
 yearsOfExperience: 5
 available: true
 availability: Remoto o híbrido
@@ -37,3 +35,15 @@ education:
     institution: SENATI
     location: Lima, Perú
     date: "2019-06"
+# Líneas del "git log" de la portada, de la más reciente a la más antigua.
+commits:
+  - hash: a3f9c21
+    message: "feat: asistente de compras con IA (hackathon 2025)"
+  - hash: 7be1d04
+    message: "feat: conteo electoral en tiempo real"
+  - hash: e52a8f3
+    message: "feat: enlaces de pago con Culqi"
+  - hash: 19cd7b6
+    message: "chore: deploy en AWS y DigitalOcean"
+  - hash: 0d4e2aa
+    message: "init: primer sistema de facturación"

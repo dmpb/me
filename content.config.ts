@@ -11,6 +11,8 @@ const profile = z.object({
   role: z.string(),
   // Frase que sigue al rol en el hero.
   tagline: z.string(),
+  // Segunda línea del hero: años y stack principal.
+  intro: z.string().optional(),
   location: z.string(),
   coordinates: z.string().optional(),
   yearsOfExperience: z.number(),
@@ -22,6 +24,8 @@ const profile = z.object({
   links: z.array(link),
   clients: z.array(z.string()),
   achievements: z.array(z.object({ title: z.string(), detail: z.string().optional() })),
+  // Líneas del "git log" de la portada, de la más reciente a la más antigua.
+  commits: z.array(z.object({ hash: z.string(), message: z.string() })).default([]),
   education: z.array(
     z.object({
       title: z.string(),
