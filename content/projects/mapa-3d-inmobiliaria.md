@@ -11,7 +11,6 @@ stack:
   - PostgreSQL
   - Mapbox
   - AWS
-demo: https://ventas.inmobitec.pe/mapagardenias
 ---
 
 ## Descripción del proyecto
