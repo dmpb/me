@@ -2,17 +2,15 @@
   <div>
     <UiPageHero
       title="Certificados"
-      description="Certificados obtenidos en formación y especialización."
+      description="Cursos y rutas de formación que he completado. Haz clic en un certificado para verlo completo."
     />
-    <section class="relative pb-16 pt-6 lg:pt-10">
-      <div class="container relative mx-auto px-6">
-        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          <CertificateCard
-            v-for="certificate in certificates"
-            :key="certificate.id"
-            :certificate="certificate"
-          />
-        </div>
+    <section class="py-12 md:py-16" aria-label="Lista de certificados">
+      <div class="wrap grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <CertificateCard
+          v-for="certificate in certificates"
+          :key="certificate.id"
+          :certificate="certificate"
+        />
       </div>
     </section>
   </div>

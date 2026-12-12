@@ -52,7 +52,7 @@ export default defineNuxtConfig({
     },
   },
 
-  css: ["~/assets/css/main.css", "~/assets/css/animations.css"],
+  css: ["~/assets/css/main.css"],
 
   modules: ["@nuxt/content"],
 

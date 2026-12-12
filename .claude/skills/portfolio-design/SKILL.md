@@ -28,29 +28,36 @@ azul-morado, rejillas de fondo, brillos en las tarjetas).
 
 ### Color
 
-| Token            | Hex       | Uso                                                        |
-|------------------|-----------|------------------------------------------------------------|
-| `--navy`         | `#14284A` | Franja del hero, encabezados, fondo del modo oscuro        |
-| `--paper`        | `#EEF2F7` | Fondo general en modo claro (el gris azulado del CV)       |
-| `--ink`          | `#0E1A2B` | Texto principal                                            |
-| `--slate`        | `#5B6B82` | Texto secundario, fechas, metadatos                        |
-| `--rule`         | `#C9D3E0` | Líneas divisorias y bordes                                 |
-| `--amber`        | `#E9A23B` | Acento único: solo enlaces, botones y foco                 |
+Los tokens viven en `app/assets/css/main.css` como variables CSS y se exponen a Tailwind con
+`@theme inline` (clases `bg-paper`, `text-ink`, `text-muted`, `border-rule`, `bg-band`,
+`text-band-ink`, `text-band-muted`, `bg-accent`, `text-accent-ink`, `bg-surface`).
 
-- Modo oscuro: fondo `#0F1F3A`, texto `#E6ECF4`, secundario `#93A3BA`, divisores `#2A3D5E`.
-  El ámbar se mantiene.
+| Token          | Claro     | Oscuro    | Uso                                                   |
+|----------------|-----------|-----------|-------------------------------------------------------|
+| `--band`       | `#14284A` | `#0A1730` | Franjas azul marino: hero, cabeceras de página, contacto |
+| `--band-ink`   | `#F3F6FA` | `#F3F6FA` | Texto sobre la franja                                 |
+| `--band-muted` | `#B9C6D8` | `#B9C6D8` | Texto secundario sobre la franja                      |
+| `--paper`      | `#EEF2F7` | `#0F1F3A` | Fondo general (el gris azulado del CV)                |
+| `--surface`    | `#FFFFFF` | `#13264A` | Sección alterna (Conocimientos), fondos de imagen     |
+| `--ink`        | `#0E1A2B` | `#E6ECF4` | Texto principal                                       |
+| `--muted`      | `#5B6B82` | `#93A3BA` | Texto secundario, fechas, metadatos                   |
+| `--rule`       | `#C9D3E0` | `#2A3D5E` | Líneas divisorias y bordes                            |
+| `--accent`     | `#E9A23B` | `#E9A23B` | Acento único: botón principal, subrayado de enlaces, foco |
+| `--accent-ink` | `#8A5300` | `#E9A23B` | Ámbar como color de texto (hover de enlaces, viñetas) |
 - El ámbar marca solo lo que se puede hacer clic. Nunca se usa como decoración.
 - Prohibido: degradados decorativos, `backdrop-blur`, brillos, sombras grises repetidas.
-- Contraste mínimo AA (4.5:1 en texto normal). Verificar el ámbar sobre `--paper`; si no llega,
-  usar `#B87414` como texto y dejar `#E9A23B` para fondos de botón.
+- Contraste AA verificado: `#E9A23B` sobre `--paper` no llega (≈2:1), por eso como texto se usa
+  `--accent-ink` (`#8A5300`, 5.6:1). El botón principal es ámbar con texto `#0E1A2B` (8:1).
 
 ### Tipografía
 
-Una sola familia con dos anchos: **Archivo** (variable, Google Fonts, se aloja localmente con `@nuxt/fonts`).
+Una sola familia con dos anchos: **Archivo** (variable con eje `wdth`, alojada en el sitio con
+`@fontsource-variable/archivo/wdth.css`).
 
-- Display: Archivo con ancho expandido (`font-stretch: 125%`), peso 700–800. Solo para el nombre y los títulos de sección.
+- Display: utilidad `type-display` (ancho 125 %, peso 800) para el nombre y los títulos de sección;
+  `section-title` aplica además el tamaño. Los títulos menores (empresa, proyecto) usan peso 700 y ancho 110 %.
 - Texto: Archivo con ancho normal, peso 400/500 y `line-height: 1.6`.
-- Escala (ratio 1.25): 14 · 16 · 20 · 25 · 31 · 39 · 49 · 61 px; el nombre del hero usa `clamp(3rem, 9vw, 7.5rem)`.
+- Escala (ratio 1.25): 14 · 16 · 20 · 25 · 31 · 39 · 49 · 61 px; el nombre del hero usa `clamp(2.5rem, 7.4vw, 6.25rem)` para caber en dos líneas a 1440 px.
 - Longitud de línea del texto: máximo `68ch`.
 - Sin mayúsculas sostenidas en etiquetas, sin "eyebrows" sobre los títulos, sin monoespaciada
   para metadatos y sin resaltar una sola palabra del titular con color.
@@ -113,7 +120,8 @@ El sitio no ofrece el CV en PDF para descargar.
 - Responsive desde 360 px. Foco visible (anillo ámbar de 2 px). HTML semántico (`header`, `main`,
   `section` con `aria-labelledby`, `ol` para la cronología).
 - Imágenes con `@nuxt/image` (WebP/AVIF, `sizes`, `loading="lazy"` excepto la foto del hero).
-- Íconos SVG con `@nuxt/icon`. Sin Font Awesome ni emojis como íconos.
+- Íconos SVG en línea con `UiIcon` (`app/components/ui/Icon.vue`); para uno nuevo, agregar su path
+  ahí. Sin Font Awesome ni emojis como íconos (tampoco en los Markdown de proyectos).
 - Lighthouse ≥ 95 en todas las categorías.
 
 ## Flujo de trabajo
@@ -123,3 +131,14 @@ El sitio no ofrece el CV en PDF para descargar.
 3. Usar los tokens CSS de arriba; no introducir colores ni fuentes nuevos sin actualizar esta skill.
 4. Al terminar, levantar el sitio, tomar capturas en 375 px y 1440 px en modo claro y oscuro,
    y revisar contra esta skill: quitar un adorno antes de dar por cerrado el trabajo.
+
+## Notas de implementación
+
+- Utilidades propias en `main.css`: `type-display`, `section-title`, `link`, `btn-primary`, `btn-ghost`,
+  y el contenedor `.wrap`.
+- `.project-content` está fuera de las capas de Tailwind a propósito: los estilos de `prose` viven
+  en la capa `utilities` y ganarían a cualquier regla en `components`.
+- El Markdown de un proyecto no repite lo que ya muestra la cabecera (título, descripción, demo,
+  captura principal ni badges de stack): eso sale del frontmatter.
+- Probado en 1440 px y 390 px, modo claro y oscuro, con navegación por teclado.
+

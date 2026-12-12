@@ -1,13 +1,16 @@
 <template>
-  <div class="mb-12 flex flex-col items-center gap-4 text-center">
-    <h2 :id="id" class="text-4xl font-bold text-white">
-      <span class="bg-linear-to-r from-blue-400 to-gray-600 bg-clip-text text-transparent">
+  <div class="mb-10 grid gap-3 md:mb-14 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+    <div>
+      <h2 :id="id" class="section-title">
         <slot />
-      </span>
-    </h2>
-    <p v-if="$slots.description" class="max-w-2xl text-gray-300">
-      <slot name="description" />
-    </p>
+      </h2>
+      <p v-if="$slots.description" class="mt-4 max-w-[60ch] text-muted">
+        <slot name="description" />
+      </p>
+    </div>
+    <div v-if="$slots.action">
+      <slot name="action" />
+    </div>
   </div>
 </template>
 

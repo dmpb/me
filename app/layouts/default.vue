@@ -1,32 +1,51 @@
 <template>
-  <div class="relative min-h-screen app-shell">
-    <div
-      class="pointer-events-none absolute inset-0 app-glow"
-    ></div>
-    <div class="pointer-events-none absolute inset-0 site-grid"></div>
+  <div class="flex min-h-screen flex-col">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
-    <div class="relative z-10">
-      <header class="sticky top-0 z-50 backdrop-blur-lg">
-        <div
-          class="container mx-auto flex flex-col gap-4 md:flex-row md:items-center md:justify-between px-6 py-4"
-        >
-          <NuxtLink to="/" class="text-2xl font-bold text-white">
-            Daniel Ponce
-          </NuxtLink>
-          <NavLinks />
-        </div>
-      </header>
+    <header class="sticky top-0 z-50 border-b border-rule bg-paper/90 backdrop-blur-sm">
+      <div class="wrap flex h-16 items-center justify-between gap-4">
+        <NuxtLink to="/" class="type-display text-lg tracking-tight" aria-label="Daniel Ponce, inicio">
+          Daniel Ponce
+        </NuxtLink>
+        <NavLinks />
+      </div>
+    </header>
 
-      <main>
-        <slot />
-      </main>
+    <main id="contenido" class="flex-1">
+      <slot />
+    </main>
 
-      <footer class="py-10">
-        <div class="container mx-auto px-6 text-center text-sm text-gray-400">
-          © {{ new Date().getFullYear() }} Daniel Ponce. Todos los derechos
-          reservados.
-        </div>
-      </footer>
-    </div>
+    <footer class="border-t border-rule py-8 text-sm text-muted">
+      <div class="wrap flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <p>© {{ year }} Daniel Marcelo Espinoza Ponce</p>
+        <p>
+          Hecho con Nuxt.
+          <a href="https://github.com/dmpb/me" target="_blank" rel="noopener noreferrer" class="link">
+            Ver el código de este sitio
+          </a>
+        </p>
+      </div>
+    </footer>
   </div>
 </template>
+
+<script setup lang="ts">
+const year = new Date().getFullYear();
+</script>
+
+<style scoped>
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #0e1a2b;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+</style>

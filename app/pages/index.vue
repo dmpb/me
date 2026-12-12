@@ -1,12 +1,12 @@
 <template>
   <div v-if="profile">
     <HomeHero :profile="profile" />
-    <HomeSkills v-if="skills?.length" :skills="skills" />
+    <HomeClients v-if="profile.clients.length" :clients="profile.clients" />
     <HomeExperience v-if="experience?.length" :experience="experience" />
-    <HomeProjects :projects="featuredProjects" />
-    <HomeCertificates v-if="certificates?.length" :certificates="certificates" />
-    <HomeBackground :profile="profile" />
-    <HomeContact :email="profile.email" :linkedin="linkedin" />
+    <HomeProjects v-if="featuredProjects.length" :projects="featuredProjects" />
+    <HomeSkills v-if="skills?.length" :skills="skills" />
+    <HomeBackground :profile="profile" :certificates="certificates ?? []" />
+    <HomeContact :email="profile.email" :links="profile.links" />
   </div>
 </template>
 
@@ -21,9 +21,6 @@ const [{ data: profile }, { data: skills }, { data: experience }, { data: projec
   ]);
 
 const featuredProjects = computed(() => (projects.value ?? []).filter((p) => p.featured));
-const linkedin = computed(
-  () => profile.value?.links.find((link) => link.label === "LinkedIn")?.url
-);
 
 useHead({
   title: "Daniel Ponce - Desarrollador Full Stack",

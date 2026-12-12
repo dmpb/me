@@ -1,20 +1,25 @@
 <template>
-  <UiCard class="p-6">
-    <div class="mb-5 overflow-hidden rounded-xl">
-      <img
-        :src="publicPath(`certificates/${certificate.image}`)"
-        :alt="`Certificado: ${certificate.title}`"
-        loading="lazy"
-        class="h-48 w-full object-cover"
-      />
-    </div>
-    <h3 class="mb-3 text-xl font-semibold text-white">{{ certificate.title }}</h3>
-    <p class="text-sm text-gray-300">Aprobado el {{ formatDay(certificate.date) }}</p>
-  </UiCard>
+  <figure>
+    <a
+      :href="src"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="block overflow-hidden rounded-xl border border-rule bg-surface"
+    >
+      <img :src="src" :alt="`Certificado: ${certificate.title}`" loading="lazy" class="aspect-[4/3] w-full object-contain" />
+      <span class="sr-only">Ver el certificado en tamaño completo (abre en otra pestaña)</span>
+    </a>
+    <figcaption class="mt-4">
+      <p class="font-semibold">{{ certificate.title }}</p>
+      <p class="text-sm text-muted">{{ certificate.issuer }}, {{ formatDay(certificate.date) }}</p>
+    </figcaption>
+  </figure>
 </template>
 
 <script setup lang="ts">
 import type { CertificatesCollectionItem } from "@nuxt/content";
 
-defineProps<{ certificate: CertificatesCollectionItem }>();
+const props = defineProps<{ certificate: CertificatesCollectionItem }>();
+
+const src = computed(() => publicPath(`certificates/${props.certificate.image}`));
 </script>

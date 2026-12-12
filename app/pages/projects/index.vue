@@ -2,12 +2,12 @@
   <div>
     <UiPageHero
       title="Proyectos"
-      description="Trabajos recientes con enfoque en producto, rendimiento y experiencia de usuario."
+      description="Aplicaciones que he construido, desde sistemas para clientes hasta proyectos personales. Cada una incluye su stack y, cuando existe, la demo o el código."
     />
-    <section class="relative pb-16 pt-6 lg:pt-10">
-      <div class="container relative mx-auto px-6">
-        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          <ProjectCard v-for="project in projects" :key="project.slug" :project="project" />
+    <section class="py-12 md:py-16" aria-label="Lista de proyectos">
+      <div class="wrap">
+        <div class="border-t border-rule">
+          <ProjectRow v-for="project in projects" :key="project.slug" :project="project" thumbnail />
         </div>
       </div>
     </section>

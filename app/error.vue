@@ -1,15 +1,11 @@
 <template>
   <NuxtLayout>
-    <section class="container mx-auto flex min-h-[60vh] max-w-2xl items-center px-6">
-      <div class="space-y-6">
-        <p class="text-7xl font-extrabold text-blue-400">{{ error.statusCode }}</p>
-        <h1 class="text-3xl font-bold text-white">{{ title }}</h1>
-        <p class="text-gray-300">{{ description }}</p>
-        <button
-          type="button"
-          class="inline-flex items-center gap-2 rounded-full bg-blue-500 px-6 py-3 font-semibold text-white hover:bg-blue-600"
-          @click="clearError({ redirect: '/' })"
-        >
+    <section class="bg-band text-band-ink">
+      <div class="wrap py-20 md:py-28">
+        <p class="text-band-muted">Error {{ error.statusCode }}</p>
+        <h1 class="type-display mt-3 text-[2.441rem] md:text-[3.815rem]">{{ title }}</h1>
+        <p class="mt-5 max-w-[52ch] text-lg text-band-muted">{{ description }}</p>
+        <button type="button" class="btn-primary mt-8" @click="clearError({ redirect: '/' })">
           Volver al inicio
         </button>
       </div>
@@ -23,9 +19,7 @@ import type { NuxtError } from "#app";
 const props = defineProps<{ error: NuxtError }>();
 
 const isNotFound = computed(() => props.error.statusCode === 404);
-const title = computed(() =>
-  isNotFound.value ? "Esta página no existe" : "Algo salió mal"
-);
+const title = computed(() => (isNotFound.value ? "Esta página no existe" : "Algo salió mal"));
 const description = computed(() =>
   isNotFound.value
     ? "Revisa la dirección o vuelve al inicio para ver mis proyectos."

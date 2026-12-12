@@ -1,64 +1,47 @@
 <template>
-  <section class="relative overflow-hidden" aria-labelledby="hero-title">
-    <div class="hero-overlay absolute inset-0 backdrop-blur-3xl"></div>
-    <div class="container relative mx-auto px-6 pb-16 pt-10 md:py-20">
-      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-        <div class="space-y-6">
-          <p
-            v-if="profile.available"
-            class="inline-flex items-center rounded-full bg-linear-to-r from-blue-500 to-gray-600 px-4 py-2 text-sm font-medium text-white"
-          >
-            <span class="mr-2 h-2 w-2 rounded-full bg-white"></span>
-            Disponible para proyectos
+  <section class="bg-band text-band-ink" aria-labelledby="hero-title">
+    <div class="wrap pb-14 pt-12 md:pb-20 md:pt-20">
+      <p v-if="profile.available" class="mb-6 flex items-center gap-2 text-sm text-band-muted">
+        <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
+        Disponible para nuevos proyectos
+      </p>
+
+      <h1 id="hero-title" class="type-display hero-name">
+        <span class="hero-line">{{ profile.name }}</span>
+        <span class="hero-line">{{ profile.lastName }}</span>
+      </h1>
+
+      <div class="mt-10 grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-16">
+        <div>
+          <p class="text-xl font-medium md:text-[1.563rem]">
+            {{ profile.role }} en {{ profile.location }}
           </p>
-          <h1
-            id="hero-title"
-            class="text-5xl font-bold leading-tight text-white lg:text-6xl xl:text-7xl"
-          >
-            {{ profile.name }}
-            <span
-              class="name-animate block bg-linear-to-r from-blue-400 via-purple-500 to-gray-600 bg-clip-text text-transparent"
+          <p class="mt-4 max-w-[60ch] text-band-muted">{{ profile.summary }}</p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a :href="`mailto:${profile.email}`" class="btn-primary">Escribirme</a>
+            <NuxtLink to="/projects" class="btn-ghost">Ver proyectos</NuxtLink>
+            <a
+              v-for="link in profile.links"
+              :key="link.url"
+              :href="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-12 w-12 items-center justify-center rounded-md text-band-muted transition-colors hover:text-band-ink"
+              :aria-label="link.label"
             >
-              {{ profile.lastName }}
-            </span>
-          </h1>
-          <p class="text-2xl font-medium text-blue-400">{{ profile.role }}</p>
-          <p class="text-xl leading-relaxed text-gray-300">{{ profile.summary }}</p>
-
-          <ul class="mt-6 grid grid-cols-1 gap-4 text-gray-300 md:grid-cols-2">
-            <li>{{ profile.location }}</li>
-            <li>
-              <a :href="`mailto:${profile.email}`" class="hover:text-blue-300">
-                {{ profile.email }}
-              </a>
-            </li>
-            <li v-for="link in profile.links" :key="link.url">
-              <a
-                :href="link.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="hover:text-blue-300"
-              >
-                {{ link.url.replace(/^https?:\/\/(www\.)?/, "") }}
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="relative">
-          <div
-            class="absolute inset-0 rotate-6 transform rounded-3xl bg-linear-to-r from-blue-500 to-gray-600"
-          ></div>
-          <div class="relative rounded-3xl bg-linear-to-r from-blue-500 to-gray-600 p-1">
-            <div class="surface-deep rounded-3xl p-8">
-              <img
-                :src="publicPath('projects/profile-image.png')"
-                :alt="`Foto de ${profile.name} ${profile.lastName}`"
-                class="h-auto w-full rounded-2xl shadow-2xl"
-              />
-            </div>
+              <UiIcon :name="iconFor(link.label)" :size="22" />
+            </a>
           </div>
         </div>
+
+        <img
+          :src="publicPath('projects/profile-image.png')"
+          :alt="`Retrato de ${profile.name} ${profile.lastName}`"
+          width="200"
+          height="200"
+          class="order-first h-28 w-28 rounded-full object-cover ring-4 ring-band-ink/15 md:order-none md:h-48 md:w-48"
+        />
       </div>
     </div>
   </section>
@@ -66,23 +49,32 @@
 
 <script setup lang="ts">
 import type { ProfileCollectionItem } from "@nuxt/content";
+import type { IconName } from "~/components/ui/Icon.vue";
 
 defineProps<{ profile: ProfileCollectionItem }>();
+
+const iconFor = (label: string): IconName =>
+  label.toLowerCase().includes("linkedin") ? "linkedin" : "github";
 </script>
 
 <style scoped>
-.name-animate {
-  background-size: 300% 300%;
-  animation: name-gradient 6s ease-in-out infinite;
+.hero-name {
+  font-size: clamp(2.5rem, 7.4vw, 6.25rem);
 }
 
-@keyframes name-gradient {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
+/* Único momento animado del sitio: el nombre entra por líneas al cargar. */
+.hero-line {
+  display: block;
+  animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero-line + .hero-line {
+  animation-delay: 120ms;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
   }
 }
 </style>

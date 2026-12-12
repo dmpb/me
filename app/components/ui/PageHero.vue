@@ -1,19 +1,12 @@
 <template>
-  <section class="relative overflow-hidden">
-    <div class="hero-overlay absolute inset-0 backdrop-blur-3xl"></div>
-    <div class="container relative mx-auto px-6 py-10 lg:py-20">
-      <div class="mx-auto max-w-3xl space-y-4 text-center">
-        <h1 class="text-4xl font-bold leading-tight text-white lg:text-6xl">
-          <span
-            class="block bg-linear-to-r from-blue-400 via-purple-500 to-gray-600 bg-clip-text text-transparent"
-          >
-            {{ title }}
-          </span>
-        </h1>
-        <p v-if="description" class="text-xl leading-relaxed text-gray-300">
-          {{ description }}
-        </p>
-      </div>
+  <section class="bg-band text-band-ink">
+    <div class="wrap pb-12 pt-10 md:pb-16 md:pt-14">
+      <slot name="before" />
+      <h1 class="type-display text-[2.441rem] md:text-[3.815rem]">{{ title }}</h1>
+      <p v-if="description" class="mt-5 max-w-[60ch] text-lg text-band-muted">
+        {{ description }}
+      </p>
+      <slot />
     </div>
   </section>
 </template>

@@ -1,13 +1,13 @@
 <template>
-  <section class="relative py-16 md:py-20" aria-labelledby="skills-title">
-    <div class="container relative mx-auto px-6">
-      <UiSectionHeading id="skills-title">Habilidades Técnicas</UiSectionHeading>
-      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <UiCard v-for="skill in skills" :key="skill.group" class="p-6">
-          <h3 class="mb-4 text-xl font-semibold text-blue-400">{{ skill.group }}</h3>
-          <UiTagList :items="skill.items" />
-        </UiCard>
-      </div>
+  <section id="conocimientos" class="border-t border-rule bg-surface py-16 md:py-24" aria-labelledby="skills-title">
+    <div class="wrap">
+      <UiSectionHeading id="skills-title">Conocimientos</UiSectionHeading>
+      <dl class="grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div v-for="skill in skills" :key="skill.group" class="border-t border-rule pt-4">
+          <dt class="font-bold" style="font-stretch: 110%">{{ skill.group }}</dt>
+          <dd class="mt-2 text-muted">{{ skill.items.join(", ") }}</dd>
+        </div>
+      </dl>
     </div>
   </section>
 </template>
