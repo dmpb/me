@@ -62,14 +62,16 @@ const { data: project } = await useAsyncData(`project-${slug}`, () =>
   queryCollection("projects").where("slug", "=", slug).first()
 );
 
-if (!project.value) {
+if (!project.value || project.value.archived) {
   throw createError({ statusCode: 404, statusMessage: "Proyecto no encontrado", fatal: true });
 }
 
 const { data: surround } = await useAsyncData(`project-surround-${slug}`, () =>
   queryCollectionItemSurroundings("projects", project.value!.path, {
     fields: ["title"],
-  }).order("order", "ASC")
+  })
+    .where("archived", "=", false)
+    .order("order", "ASC")
 );
 
 const prev = computed(() => surround.value?.[0] ?? null);

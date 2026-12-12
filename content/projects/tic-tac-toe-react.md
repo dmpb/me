@@ -4,12 +4,12 @@ description: Proyecto de estudio basado en el tutorial de React para construir u
 image: tic-tac-toe.png
 slug: tic-tac-toe-react
 order: 7
+archived: true
 stack:
   - React
   - TypeScript
   - Vite
   - Tailwind CSS
-demo: https://tic-tac-toe-react-encomnvw9-dmpbs-projects.vercel.app
 repo: https://github.com/dmpb/tic-tac-toe-react
 ---
 

@@ -91,6 +91,8 @@ export default defineContentConfig({
         slug: z.string(),
         order: z.number(),
         featured: z.boolean().default(false),
+        // Prácticas de estudio: van a la lista breve de /projects, sin página de detalle.
+        archived: z.boolean().default(false),
         stack: z.array(z.string()).default([]),
         demo: z.string().url().optional(),
         repo: z.string().url().optional(),

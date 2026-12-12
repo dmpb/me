@@ -105,6 +105,8 @@ Alineado a la izquierda, `max-width: 72rem` (`.wrap`).
 └──────────────────────────────────────────────────────────┘
 ```
 
+- Los proyectos con `archived: true` (ejercicios de estudio) no tienen página de detalle ni entran
+  al sitemap: aparecen al final de `/projects` en la lista breve "Prácticas".
 - Los proyectos destacados son lotes numerados ("Lote 01"): el número es su posición en la manzana
   (orden de `order`), no un ranking. En `/projects` siguen las filas (`ProjectRow`).
 - Un proyecto sin captura muestra `ProjectLotPlan` (manzana de lotes ilustrada).

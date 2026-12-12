@@ -7,3 +7,4 @@ items:
   - "APIs RESTful"
   - "Autenticación JWT y OAuth"
   - "Arquitectura MVC y Clean Architecture"
+  - "Testing de APIs"

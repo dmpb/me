@@ -1,7 +1,10 @@
 // Sitemap generado durante `nuxt generate` (ver nitro.prerender.routes).
 export default defineEventHandler(async (event) => {
   const siteUrl = useRuntimeConfig(event).public.siteUrl.replace(/\/$/, "");
-  const projects = await queryCollection(event, "projects").order("order", "ASC").all();
+  const projects = await queryCollection(event, "projects")
+    .where("archived", "=", false)
+    .order("order", "ASC")
+    .all();
 
   const urls = [
     { loc: "/", priority: "1.0" },
