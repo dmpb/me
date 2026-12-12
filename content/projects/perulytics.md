@@ -12,7 +12,6 @@ stack:
   - TypeScript
   - Tailwind CSS
   - Recharts
-demo: https://perulytics-web.vercel.app
 ---
 
 ## Características

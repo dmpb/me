@@ -49,6 +49,6 @@ const practice = computed(() => (projects.value ?? []).filter((p) => p.archived)
 useSiteSeo({
   title: "Proyectos - Daniel Ponce",
   description:
-    "Proyectos de Daniel Ponce: dashboards con Next.js, pasarelas de pago con Laravel y Vue, mapas 3D inmobiliarios y más, con su stack, demo y código.",
+    "Proyectos de Daniel Ponce: dashboards con Next.js, pasarelas de pago con Laravel y Vue, un chatbot de recomendaciones con IA y más, con su stack, demo y código.",
 });
 </script>
