@@ -20,6 +20,8 @@ export default defineContentConfig({
         coordinates: z.string().optional(),
         yearsOfExperience: z.number(),
         available: z.boolean(),
+        // Modalidad que se busca, junto al rombo de "Disponible" (por ejemplo "Remoto o híbrido").
+        availability: z.string().optional(),
         summary: z.string(),
         email: z.string().email(),
         links: z.array(link),

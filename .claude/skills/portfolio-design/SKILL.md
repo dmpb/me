@@ -132,7 +132,9 @@ Alineado a la izquierda, `max-width: 72rem` (`.wrap`).
 
 El CV contiene datos que **nunca** se publican en el sitio ni en los metadatos:
 DNI, teléfono y fecha de nacimiento. Solo se muestran el correo, LinkedIn y GitHub.
-El sitio no ofrece el CV en PDF para descargar.
+El CV público es la página `/cv` (`app/pages/cv.vue`), generada desde `content/` con estilos de
+impresión A4 (botón "Descargar PDF" → `window.print()`); el PDF de `docs/` nunca se publica.
+`test/privacy.spec.ts` falla si en `content/` aparece un DNI, un teléfono o una fecha de nacimiento.
 
 ## Calidad mínima
 
@@ -168,7 +170,7 @@ El sitio no ofrece el CV en PDF para descargar.
   proyectos destacados se ubican en los cuatro lugares de `spots` en `Hero.vue` (coordenadas del
   viewBox); `side: "left"` pone la etiqueta a la izquierda para no salirse por la derecha.
 - `HomeContours` genera las curvas en SVG (viewBox 1440×900, `slice`); el color sale de `currentColor`.
-- Textos del hero desde `content/profile.yml` (`displayName`, `tagline`, `coordinates`); el resumen
+- Textos del hero desde `content/profile.yml` (`displayName`, `tagline`, `coordinates`, `availability`); el resumen
   de cada empleo en `summary` y el tipo de proyecto en `area`.
 - `.project-content` está fuera de las capas de Tailwind a propósito: los estilos de `prose` viven
   en la capa `utilities` y ganarían a cualquier regla en `components`.

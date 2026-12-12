@@ -18,7 +18,17 @@
       >
         {{ email }}
       </a>
-      <ul class="mt-14 flex flex-wrap gap-x-8 gap-y-3 font-bold">
+      <div class="mt-10 flex flex-wrap items-center gap-3">
+        <button type="button" class="btn-ghost" data-test="copy-email" @click="copyEmail">
+          <UiIcon :name="copied ? 'check' : 'copy'" :size="16" />
+          {{ copied ? "Correo copiado" : "Copiar correo" }}
+        </button>
+        <NuxtLink to="/cv" class="btn-ghost">
+          <UiIcon name="download" :size="16" /> Ver CV
+        </NuxtLink>
+        <span class="sr-only" aria-live="polite">{{ copied ? "Correo copiado al portapapeles" : "" }}</span>
+      </div>
+      <ul class="mt-12 flex flex-wrap gap-x-8 gap-y-3 font-bold">
         <li v-for="link in links" :key="link.url">
           <a :href="link.url" target="_blank" rel="noopener noreferrer" class="link inline-flex items-center gap-2">
             <UiIcon :name="link.label.toLowerCase().includes('linkedin') ? 'linkedin' : 'github'" :size="18" />
@@ -31,5 +41,21 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{ email: string; links: { label: string; url: string }[] }>();
+const props = defineProps<{ email: string; links: { label: string; url: string }[] }>();
+
+const copied = ref(false);
+let timer: ReturnType<typeof setTimeout> | undefined;
+
+const copyEmail = async () => {
+  try {
+    await navigator.clipboard.writeText(props.email);
+  } catch {
+    return; // Sin permiso de portapapeles: el enlace mailto sigue disponible.
+  }
+  copied.value = true;
+  clearTimeout(timer);
+  timer = setTimeout(() => (copied.value = false), 2500);
+};
+
+onBeforeUnmount(() => clearTimeout(timer));
 </script>

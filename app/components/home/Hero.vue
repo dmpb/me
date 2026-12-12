@@ -62,7 +62,9 @@
         />
         <p class="mb-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.9375rem] text-muted">
           <span v-if="profile.available" class="lot-marker bg-accent" aria-hidden="true"></span>
-          <span v-if="profile.available">Disponible ·</span>
+          <span v-if="profile.available">
+            Disponible<template v-if="profile.availability"> · {{ profile.availability }}</template> ·
+          </span>
           <span>{{ profile.location }}<template v-if="profile.coordinates"> · {{ profile.coordinates }}</template></span>
         </p>
 
@@ -77,6 +79,7 @@
         <div class="mt-9 flex flex-wrap items-center gap-3">
           <a href="#proyectos" class="btn-ink">Recorrer proyectos</a>
           <a :href="`mailto:${profile.email}`" class="btn-ghost">Escribirme</a>
+          <NuxtLink to="/cv" class="link ml-2 font-semibold">Ver CV</NuxtLink>
         </div>
       </div>
     </div>

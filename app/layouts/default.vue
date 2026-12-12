@@ -1,8 +1,8 @@
 <template>
   <div class="flex min-h-screen flex-col">
-    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <a href="#contenido" class="skip-link print:hidden">Saltar al contenido</a>
 
-    <header class="sticky top-0 z-50 border-b border-rule bg-paper/90 backdrop-blur-sm">
+    <header class="sticky top-0 z-50 border-b border-rule bg-paper/90 backdrop-blur-sm print:hidden">
       <div class="wrap flex h-16 items-center justify-between gap-4">
         <NuxtLink to="/" class="type-display text-lg tracking-tight" aria-label="Daniel Ponce, inicio">
           Daniel Ponce
@@ -15,7 +15,7 @@
       <slot />
     </main>
 
-    <footer class="border-t border-rule py-8 text-sm text-muted">
+    <footer class="border-t border-rule py-8 text-sm text-muted print:hidden">
       <div class="wrap flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <p>© {{ year }} Daniel Marcelo Espinoza Ponce</p>
         <p>

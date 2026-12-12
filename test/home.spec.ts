@@ -11,6 +11,7 @@ const profile = {
   location: "Lima, Perú",
   yearsOfExperience: 5,
   available: true,
+  availability: "Remoto o híbrido",
   summary: "Resumen de prueba.",
   email: "correo@example.com",
   links: [{ label: "GitHub", url: "https://github.com/dmpb" }],
@@ -30,6 +31,8 @@ describe("HomeHero", () => {
     expect(wrapper.text()).toContain("Kia Perú · Plaza Vea");
     expect(wrapper.find('a[href="mailto:correo@example.com"]').exists()).toBe(true);
     expect(wrapper.find('a[href="#proyectos"]').exists()).toBe(true);
+    expect(wrapper.text()).toContain("Disponible · Remoto o híbrido");
+    expect(wrapper.find('a[href$="/cv"]').exists()).toBe(true);
   });
 
   it("dibuja las curvas de nivel del plano", async () => {

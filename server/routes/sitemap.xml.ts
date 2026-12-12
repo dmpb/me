@@ -11,6 +11,7 @@ export default defineEventHandler(async (event) => {
     { loc: "/projects/", priority: "0.8" },
     ...projects.map((project) => ({ loc: `/projects/${project.slug}/`, priority: "0.6" })),
     { loc: "/certificates/", priority: "0.4" },
+    { loc: "/cv/", priority: "0.5" },
   ];
 
   const body = urls

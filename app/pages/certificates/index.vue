@@ -22,6 +22,6 @@ const { data: certificates } = await useCertificates();
 useSiteSeo({
   title: "Certificados - Daniel Ponce",
   description:
-    "Certificados de formación de Daniel Ponce en desarrollo frontend con Vue.js, backend con PHP, WordPress y gestión de negocios.",
+    "Certificados de formación de Daniel Ponce en desarrollo frontend con Vue.js, backend con PHP y WordPress.",
 });
 </script>
