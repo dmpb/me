@@ -40,11 +40,11 @@ Cada archivo define `title`, `description`, `image` y `slug`.
 
 ## Estructura
 
-- `pages/` rutas y vistas
-- `layouts/` layout global
-- `components/` componentes reutilizables
-- `composables/` lógica compartida (tema claro/oscuro)
-- `assets/css/` estilos globales (Tailwind 4)
+- `app/pages/` rutas y vistas
+- `app/layouts/` layout global
+- `app/components/` componentes reutilizables
+- `app/composables/` lógica compartida (tema claro/oscuro)
+- `app/assets/css/` estilos globales (Tailwind 4)
 - `content/` markdown de proyectos
 - `public/` imágenes y archivos estáticos
 - `docker/` configuración de nginx

@@ -49,15 +49,11 @@ export default defineNuxtConfig({
         {
           innerHTML: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`,
         },
-        {
-          src: "https://kit.fontawesome.com/3821d4dff7.js",
-          crossorigin: "anonymous",
-        },
       ],
     },
   },
 
-  css: ["@/assets/css/main.css", "@/assets/css/animations.css"],
+  css: ["~/assets/css/main.css", "~/assets/css/animations.css"],
 
   modules: ["@nuxt/content"],
 
