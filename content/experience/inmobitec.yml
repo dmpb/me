@@ -1,0 +1,12 @@
+company: Inmobitec
+role: Desarrollador Full Stack
+location: Lima
+start: "2022-02"
+end: "2023-03"
+highlights:
+  - Optimización y mejora del ERP de la empresa.
+  - Facturación electrónica mediante la integración con Efact.
+  - Sistema de recaudos con BBVA a través de APIs.
+  - Mapas virtuales 3D de lotes con Google Maps y planos de AutoCAD.
+  - Rediseño de interfaces para mejorar la experiencia de usuario.
+  - Administración y mantenimiento de servidores en la nube.

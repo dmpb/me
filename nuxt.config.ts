@@ -2,51 +2,74 @@ import { defineNuxtConfig } from "nuxt/config";
 import tailwindcss from "@tailwindcss/vite";
 
 const url = "https://dmpb.github.io/me";
+const gaId = "G-BR27DERQBP";
 
 export default defineNuxtConfig({
   compatibilityDate: "2026-03-14",
-  ssr: false,
 
   app: {
     baseURL: "/me/",
     head: {
-      title: "Daniel Ponce",
       htmlAttrs: {
         lang: "es",
       },
-      link: [{ rel: "icon", type: "image/x-icon", href: url + "/favicon.ico" }],
+      link: [
+        { rel: "icon", type: "image/svg+xml", href: "/me/favicon.svg" },
+        { rel: "icon", type: "image/x-icon", href: "/me/favicon.ico", sizes: "32x32" },
+        { rel: "apple-touch-icon", href: "/me/apple-touch-icon.png" },
+        {
+          rel: "preload",
+          as: "font",
+          type: "font/woff2",
+          href: "/me/fonts/archivo-latin-wdth.woff2",
+          crossorigin: "anonymous",
+        },
+      ],
       meta: [
         { charset: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        {
-          name: "description",
-          content: "Hola, me llamo Daniel Ponce",
-        },
         { name: "format-detection", content: "telephone=no" },
-
-        { property: "og:title", content: "Daniel Ponce" },
-        {
-          property: "og:description",
-          content:
-            "Hola, soy un Desarrollador de Software aposionado en crear productos que las personas realmente amen.",
-        },
-        { property: "og:type", content: "article" },
-        { property: "og:url", content: url },
-        { property: "og:image", content: url + "/daniel-ponce-profile.jpg" },
+        { name: "author", content: "Daniel Marcelo Espinoza Ponce" },
+        { name: "theme-color", content: "#14284a" },
       ],
 
       script: [
+        // Aplica el tema guardado antes del primer pintado para evitar el destello.
         {
-          src: "https://kit.fontawesome.com/3821d4dff7.js",
-          crossorigin: "anonymous",
+          innerHTML: `(function(){try{var s=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',s==='light'||s==='dark'?s:d);}catch(e){}})();`,
+          tagPosition: "head",
+        },
+        // Google Analytics se carga después del evento load para no competir con el contenido.
+        {
+          innerHTML: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${gaId}';document.head.appendChild(s);});`,
         },
       ],
     },
   },
 
-  css: ["@/assets/css/main.css", "@/assets/css/animations.css"],
+  runtimeConfig: {
+    public: {
+      siteUrl: url,
+    },
+  },
 
-  modules: ["@nuxt/content"],
+  css: ["~/assets/css/main.css"],
+
+  modules: ["@nuxt/content", "@nuxt/image"],
+
+  content: {
+    build: {
+      markdown: {
+        // Los bloques de código usan el fondo azul marino del sitio en ambos temas.
+        highlight: { theme: "github-dark-default" },
+      },
+    },
+  },
+
+  // Las imágenes de public/ se optimizan al generar el sitio (WebP, varios tamaños).
+  image: {
+    quality: 80,
+  },
 
   vite: {
     plugins: [tailwindcss()],
@@ -54,5 +77,8 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: "github_pages",
+    prerender: {
+      routes: ["/sitemap.xml"],
+    },
   },
 });

@@ -3,17 +3,16 @@ title: Perulytics
 description: Dashboard interactivo para visualizar en tiempo real las tendencias de la disputa electoral en Perú, con foco en la batalla por el segundo lugar entre los candidatos.
 image: perulytics.png
 slug: perulytics
+order: 1
+featured: true
+stack:
+  - Next.js
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Recharts
+demo: https://perulytics-web.vercel.app
 ---
-
-# Perulytics Web
-
-Dashboard interactivo para visualizar en tiempo real las tendencias de la disputa electoral en Perú, con foco en la batalla por el segundo lugar entre los candidatos.
-
-> **Demo en vivo:** [perulytics-web.vercel.app](https://perulytics-web.vercel.app/)
-
-## Vista previa
-
-![Vista previa de Perulytics Web](/me/projects/perulytics.png)
 
 ## Características
 

@@ -1,0 +1,24 @@
+services:
+  # Desarrollo con recarga en caliente: http://localhost:3000/me/
+  dev:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.nuxt
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+
+  # Build de producción servido por nginx: http://localhost:8080/me/
+  prod:
+    build:
+      context: .
+      target: prod
+    ports:
+      - "8080:80"
+    profiles:
+      - prod

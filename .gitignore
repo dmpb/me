@@ -67,6 +67,7 @@ typings/
 
 # nuxt.js build output
 .nuxt
+.output
 
 # Nuxt Content cache
 .data/
@@ -94,3 +95,6 @@ sw.*
 
 # Visual Code
 .vscode
+
+# Documentos privados (CV con datos personales, solo referencia local)
+docs/

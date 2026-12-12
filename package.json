@@ -7,26 +7,26 @@
     "build": "nuxt build",
     "start": "nuxt preview",
     "generate": "nuxt generate",
-    "test": "vitest run",
-    "deploy": "gh-pages -d .output/public"
+    "test": "vitest run"
   },
   "dependencies": {
     "@nuxt/content": "^3.14.0",
-    "core-js": "^3.48.0",
+    "@nuxt/image": "^2.2.1",
     "nuxt": "^4.6.4",
-    "typewriter-effect": "^2.22.0"
+    "vue": "^3.5.47"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.2.1",
+    "@nuxt/test-utils": "^4.5.0",
     "@tailwindcss/typography": "^0.5.19",
-    "@vitejs/plugin-vue": "^6.0.5",
+    "@tailwindcss/vite": "^4.2.1",
     "@vue/test-utils": "^2.4.6",
-    "autoprefixer": "^10.4.27",
     "better-sqlite3": "^12.8.0",
-    "gh-pages": "^6.3.0",
-    "jsdom": "^28.1.0",
-    "postcss": "^8.5.25",
+    "happy-dom": "^21.0.4",
     "tailwindcss": "^4.2.1",
     "vitest": "^4.1.12"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
   }
 }
