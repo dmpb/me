@@ -7,8 +7,10 @@
       tabindex="-1"
       aria-hidden="true"
     >
-      <img
-        :src="publicPath(`projects/${project.image}`)"
+      <NuxtImg
+        format="webp"
+        :src="`/projects/${project.image}`"
+        sizes="640px"
         alt=""
         loading="lazy"
         class="aspect-[16/10] w-full object-cover object-top"

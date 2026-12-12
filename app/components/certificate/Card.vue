@@ -6,7 +6,14 @@
       rel="noopener noreferrer"
       class="block overflow-hidden rounded-xl border border-rule bg-surface"
     >
-      <img :src="src" :alt="`Certificado: ${certificate.title}`" loading="lazy" class="aspect-[4/3] w-full object-contain" />
+      <NuxtImg
+        format="webp"
+        :src="`/certificates/${certificate.image}`"
+        :alt="`Certificado: ${certificate.title}`"
+        sizes="640px md:480px lg:360px"
+        loading="lazy"
+        class="aspect-[4/3] w-full object-contain"
+      />
       <span class="sr-only">Ver el certificado en tamaño completo (abre en otra pestaña)</span>
     </a>
     <figcaption class="mt-4">

@@ -23,9 +23,12 @@
     </UiPageHero>
 
     <div class="wrap py-12 md:py-16">
-      <img
+      <NuxtImg
+        format="webp"
         v-if="project.image"
-        :src="publicPath(`projects/${project.image}`)"
+        :src="`/projects/${project.image}`"
+        sizes="640px md:768px lg:896px"
+        fetchpriority="high"
         :alt="`Captura de ${project.title}`"
         class="mb-12 w-full max-w-4xl rounded-xl border border-rule"
       />

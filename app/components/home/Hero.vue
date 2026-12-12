@@ -35,8 +35,13 @@
           </div>
         </div>
 
-        <img
-          :src="publicPath('projects/profile-image.png')"
+        <NuxtImg
+          format="webp"
+          src="/projects/profile-image.png"
+          sizes="112px md:192px"
+          densities="x1 x2"
+          fetchpriority="high"
+          preload
           :alt="`Retrato de ${profile.name} ${profile.lastName}`"
           width="200"
           height="200"

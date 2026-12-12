@@ -54,7 +54,12 @@ export default defineNuxtConfig({
 
   css: ["~/assets/css/main.css"],
 
-  modules: ["@nuxt/content"],
+  modules: ["@nuxt/content", "@nuxt/image"],
+
+  // Las imágenes de public/ se optimizan al generar el sitio (WebP, varios tamaños).
+  image: {
+    quality: 80,
+  },
 
   vite: {
     plugins: [tailwindcss()],

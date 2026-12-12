@@ -3,9 +3,14 @@
     class="grid gap-4 border-b border-rule py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] md:items-baseline md:gap-10"
     :class="{ 'md:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1.4fr)]': thumbnail }"
   >
-    <img
+    <NuxtImg
+      format="webp"
       v-if="thumbnail && project.image"
-      :src="publicPath(`projects/${project.image}`)"
+      :src="`/projects/${project.image}`"
+      sizes="144px"
+      densities="x1 x2"
+      width="144"
+      height="108"
       alt=""
       loading="lazy"
       class="hidden aspect-[4/3] w-36 self-start rounded-lg border border-rule object-cover object-top md:block"
