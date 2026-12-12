@@ -94,3 +94,6 @@ sw.*
 
 # Visual Code
 .vscode
+
+# Documentos privados (CV con datos personales, solo referencia local)
+docs/
