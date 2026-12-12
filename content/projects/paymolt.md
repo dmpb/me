@@ -3,6 +3,15 @@ title: Paymolt
 description: Aplicación web que permite generar enlaces de pago para aceptar pagos con tarjetas de crédito o débito mediante la integración con la pasarela de pagos Culqi.
 image: paymolt.png
 slug: paymolt
+order: 3
+featured: true
+stack:
+  - Laravel
+  - Vue.js
+  - Inertia.js
+  - Tailwind CSS
+  - REST API
+repo: https://github.com/dmpb/paymolt
 ---
 
 ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=flat&logo=php&logoColor=white)

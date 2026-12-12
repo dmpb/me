@@ -1,0 +1,9 @@
+group: Backend
+order: 3
+items:
+  - "Laravel"
+  - "Node.js"
+  - "NestJS"
+  - "APIs RESTful"
+  - "Autenticación JWT y OAuth"
+  - "Arquitectura MVC y Clean Architecture"

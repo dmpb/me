@@ -1,0 +1,9 @@
+group: Herramientas
+order: 8
+items:
+  - "Git"
+  - "GitHub"
+  - "Vite"
+  - "Webpack"
+  - "Figma"
+  - "Power Automate"

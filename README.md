@@ -35,17 +35,29 @@ npm run start      # previsualizar el build
 
 ## Contenido
 
-Los proyectos se cargan desde `content/projects/*.md` con Nuxt Content.
-Cada archivo define `title`, `description`, `image` y `slug`.
+Todo el contenido vive en `content/` y se tipa en `content.config.ts`. Para actualizar el
+sitio solo hay que editar estos archivos:
+
+| Archivo                     | Qué contiene                                                     |
+|-----------------------------|------------------------------------------------------------------|
+| `content/profile.yml`       | Nombre, rol, resumen, contacto, clientes, logros y formación     |
+| `content/experience/*.yml`  | Un archivo por empleo (`start`/`end` en `AAAA-MM`, sin `end` = actual) |
+| `content/skills/*.yml`      | Un archivo por grupo de conocimientos (`order` define el orden)  |
+| `content/certificates/*.yml`| Un archivo por certificado (imagen en `public/certificates/`)    |
+| `content/projects/*.md`     | Un archivo por proyecto: frontmatter + descripción en Markdown   |
+
+Frontmatter de un proyecto: `title`, `description`, `slug`, `order`, `featured` (aparece en
+la página de inicio), `stack`, `image` (en `public/projects/`), `demo` y `repo` (opcionales).
 
 ## Estructura
 
 - `app/pages/` rutas y vistas
 - `app/layouts/` layout global
 - `app/components/` componentes reutilizables
-- `app/composables/` lógica compartida (tema claro/oscuro)
+- `app/composables/` acceso al contenido y tema claro/oscuro
+- `app/utils/` formato de fechas y rutas públicas
 - `app/assets/css/` estilos globales (Tailwind 4)
-- `content/` markdown de proyectos
+- `content/` contenido del sitio (YAML y Markdown)
 - `public/` imágenes y archivos estáticos
 - `docker/` configuración de nginx
 - `.claude/skills/portfolio-design/` sistema de diseño del sitio

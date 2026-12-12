@@ -1,0 +1,8 @@
+group: Cloud y DevOps
+order: 5
+items:
+  - "AWS (EC2, S3, Route 53, RDS)"
+  - "Azure"
+  - "DigitalOcean"
+  - "Docker"
+  - "CI/CD con GitHub Actions"

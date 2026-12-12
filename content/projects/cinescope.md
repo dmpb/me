@@ -3,6 +3,14 @@ title: CineScope
 description: Aplicación web inspirada en Netflix para explorar películas en tiempo real con una experiencia moderna, rápida y responsive.
 image: cinescope.png
 slug: cinescope
+order: 2
+featured: true
+stack:
+  - Next.js
+  - React
+  - TypeScript
+  - Tailwind CSS
+demo: https://cine-scope-hazel.vercel.app
 ---
 
 ## 🎬 CineScope

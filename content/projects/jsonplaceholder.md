@@ -3,6 +3,14 @@ title: JSONPlaceholder API
 description: API REST desarrollada con Laravel para simular un backend real y facilitar pruebas de integración en aplicaciones frontend.
 image: jsonplaceholder.png
 slug: jsonplaceholder
+order: 5
+stack:
+  - Laravel
+  - Vue.js
+  - Inertia.js
+  - Tailwind CSS
+  - REST API
+repo: https://github.com/dmpb/jsonplaceholder
 ---
 
 ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=flat&logo=php&logoColor=white)

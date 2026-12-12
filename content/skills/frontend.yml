@@ -1,0 +1,13 @@
+group: Frontend
+order: 2
+items:
+  - "HTML"
+  - "CSS"
+  - "React"
+  - "Vue.js"
+  - "Next.js"
+  - "Tailwind CSS"
+  - "Sass"
+  - "Bootstrap"
+  - "Inertia.js"
+  - "jQuery"
