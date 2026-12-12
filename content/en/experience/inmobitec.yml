@@ -1,0 +1,13 @@
+company: Inmobitec
+role: Full Stack Developer
+location: Lima
+start: "2022-02"
+end: "2023-03"
+summary: ERP, electronic invoicing with Efact, BBVA collections and 3D maps of land lots built from AutoCAD plans.
+highlights:
+  - Optimization and improvement of the company's ERP.
+  - Electronic invoicing through an integration with Efact.
+  - Payment collection system with BBVA through its APIs.
+  - Virtual 3D maps of land lots with Google Maps and AutoCAD plans.
+  - Interface redesigns to improve the user experience.
+  - Administration and maintenance of cloud servers.

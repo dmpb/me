@@ -1,0 +1,10 @@
+company: Estación de Servicios Ponce
+role: Junior Developer
+location: Lima
+start: "2019-01"
+end: "2019-07"
+summary: Maintenance and security hardening of the electronic invoicing system.
+highlights:
+  - Maintenance of the electronic invoicing system.
+  - Code review and improvements to strengthen its security and structure.
+  - Technical support and local server configuration.

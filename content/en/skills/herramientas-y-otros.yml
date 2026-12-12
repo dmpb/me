@@ -1,0 +1,12 @@
+group: Tools and more
+order: 6
+items:
+  - "Git and GitHub"
+  - "Vite"
+  - "Webpack"
+  - "Jest"
+  - "Figma"
+  - "Power Automate"
+  - "WordPress and WooCommerce"
+  - "Technical SEO"
+  - "ERP and electronic invoicing"
