@@ -13,26 +13,20 @@ stack:
 demo: https://cine-scope-hazel.vercel.app
 ---
 
-## 🎬 CineScope
-
 CineScope es una aplicación web inspirada en Netflix que permite explorar películas de forma dinámica utilizando datos en tiempo real.
 
 El proyecto está enfocado en ofrecer una experiencia de usuario moderna, rápida y visualmente atractiva, aplicando buenas prácticas de desarrollo frontend, arquitectura limpia y optimización de rendimiento.
 
-> **Demo en vivo:** [cine-scope-hazel.vercel.app](https://cine-scope-hazel.vercel.app/)
+## Funcionalidades
 
+- Navegación por categorías (Tendencias, Populares, Mejor valoradas)
+- Búsqueda dinámica de películas
+- Vista detallada de cada película
+- Interfaz moderna inspirada en Netflix
+- Carga optimizada de datos (ISR)
+- Diseño completamente responsive
 
-## 🚀 Funcionalidades
-
-- 🎥 Navegación por categorías (Tendencias, Populares, Mejor valoradas)
-- 🔍 Búsqueda dinámica de películas
-- 📄 Vista detallada de cada película
-- 🎨 Interfaz moderna inspirada en Netflix
-- ⚡ Carga optimizada de datos (ISR)
-- 📱 Diseño completamente responsive
-
-
-## 🧱 Tecnologías
+## Tecnologías
 
 - Next.js (App Router)
 - React
@@ -40,8 +34,7 @@ El proyecto está enfocado en ofrecer una experiencia de usuario moderna, rápid
 - API de TMDb
 - Docker (entorno de desarrollo)
 
-
-## 🧠 Conceptos clave
+## Conceptos clave
 
 Este proyecto demuestra:
 
@@ -51,8 +44,7 @@ Este proyecto demuestra:
 - Consumo y abstracción de APIs
 - Diseño basado en componentes reutilizables
 
-
-## 🐳 Entorno de desarrollo
+## Entorno de desarrollo
 
 El proyecto utiliza Docker para garantizar un entorno de desarrollo consistente y reproducible.
 
@@ -73,7 +65,7 @@ Variables en `.env.local` (no se suben a git):
 
 No hace falta un archivo `.env` aparte: Next.js y Docker usan `.env.local` según las reglas del proyecto.
 
-## ✅ Validaciones de calidad
+## Validaciones de calidad
 
 Ejecuta estos comandos antes de abrir PR:
 
@@ -83,7 +75,7 @@ docker compose exec web npm run type-check
 docker compose exec web npm run test
 ```
 
-## 🧪 Smoke E2E (Playwright)
+## Smoke E2E (Playwright)
 
 Se incluyen pruebas smoke para los flujos criticos:
 
@@ -98,7 +90,7 @@ docker compose up -d web
 docker compose exec web npm run test:e2e:docker
 ```
 
-## 🛠️ Diagnóstico Home
+## Diagnóstico Home
 
 La orquestación de Home registra tiempos por bloque en logs server-side con prefijo `"[home]"`:
 

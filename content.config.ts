@@ -65,6 +65,7 @@ export default defineContentConfig({
       source: "certificates/*.yml",
       schema: z.object({
         title: z.string(),
+        issuer: z.string(),
         date: z.string(), // AAAA-MM-DD
         image: z.string(),
         featured: z.boolean().default(false),
