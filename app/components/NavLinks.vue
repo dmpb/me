@@ -1,23 +1,36 @@
 <template>
-  <nav aria-label="Principal">
-    <ul class="flex items-center gap-3.5 text-[0.95rem] font-medium sm:gap-7">
-      <li v-for="link in links" :key="link.to">
+  <nav :aria-label="t('nav.label')">
+    <ul class="flex items-center gap-2.5 text-[0.875rem] font-medium sm:gap-7 sm:text-[0.95rem]">
+      <!-- En móvil, "Inicio" se oculta: el logo ya lleva al inicio. -->
+      <li v-for="link in links" :key="link.to" :class="{ 'max-sm:hidden': link.to === '/' }">
         <NuxtLink
-          :to="link.to"
+          :to="localePath(link.to)"
           class="nav-link"
           :class="{ 'is-active': isActive(link.to) }"
           :aria-current="isActive(link.to) ? 'page' : undefined"
           data-test="link"
         >
-          {{ link.label }}
+          {{ t(link.key) }}
+        </NuxtLink>
+      </li>
+      <li>
+        <NuxtLink
+          :to="switchLocalePath(otherLocale)"
+          :hreflang="otherLocale"
+          class="nav-link"
+          :aria-label="t('nav.switchLocale')"
+          :title="t('nav.switchLocale')"
+          data-test="locale"
+        >
+          {{ t("nav.switchLocaleShort") }}
         </NuxtLink>
       </li>
       <li>
         <button
           type="button"
           class="theme-toggle"
-          :aria-label="`Tema: ${labels[theme]}. Cambiar tema`"
-          :title="`Tema: ${labels[theme]}`"
+          :aria-label="t('nav.theme', { name: t(`nav.themes.${theme}`) })"
+          :title="t('nav.themeTitle', { name: t(`nav.themes.${theme}`) })"
           @click="cycleTheme"
         >
           <UiIcon :name="icons[theme]" :size="18" />
@@ -31,21 +44,27 @@
 import type { IconName } from "~/components/ui/Icon.vue";
 
 const links = [
-  { to: "/", label: "Inicio" },
-  { to: "/projects", label: "Proyectos" },
-  { to: "/certificates", label: "Certificados" },
+  { to: "/", key: "nav.home" },
+  { to: "/projects", key: "nav.projects" },
+  { to: "/certificates", key: "nav.certificates" },
 ];
 
+const { t, locale } = useI18n();
+const localePath = useLocalePath();
+const switchLocalePath = useSwitchLocalePath();
+const otherLocale = computed(() => (locale.value === "en" ? "es" : "en"));
+
 const route = useRoute();
-const isActive = (to: string) =>
-  to === "/" ? route.path === "/" : route.path === to || route.path.startsWith(`${to}/`);
+const isActive = (to: string) => {
+  const path = localePath(to);
+  return to === "/" ? route.path === path : route.path === path || route.path.startsWith(`${path}/`);
+};
 
 const { theme, applyTheme, initTheme } = useTheme();
 
 onMounted(initTheme);
 
-const labels = { light: "claro", dark: "oscuro", system: "del sistema" } as const;
-const icons: Record<keyof typeof labels, IconName> = {
+const icons: Record<"light" | "dark" | "system", IconName> = {
   light: "sun",
   dark: "moon",
   system: "monitor",

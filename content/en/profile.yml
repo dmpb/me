@@ -1,0 +1,38 @@
+name: Daniel Marcelo
+lastName: Espinoza Ponce
+displayName: Daniel Ponce
+role: Full Stack Developer
+tagline: >-
+  I draw complete web systems: from requirements to the server, from the AutoCAD plan to the
+  interactive map.
+location: Lima, Peru
+coordinates: 12°02′ S 77°01′ W
+yearsOfExperience: 5
+available: true
+availability: Remote or hybrid
+summary: >-
+  For 5 years I have led web projects end to end: from gathering requirements to delivery and
+  continuous improvement. I build scalable solutions with Laravel, Vue, React and Next.js, with
+  clean, robust, security-minded code, and deploy them on AWS, Azure and DigitalOcean.
+email: dmep17@gmail.com
+links:
+  - label: GitHub
+    url: https://github.com/dmpb
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/dmpb
+clients:
+  - Kia Perú
+  - Plaza Vea
+  - Renzo Costa
+  - Epass
+  - Nexo Inmobiliaria
+  - TAMBO
+  - Federación Peruana de Fútbol
+achievements:
+  - title: Winner of the 2025 Internal Hackathon
+    detail: TD Consultores
+education:
+  - title: Software Development
+    institution: SENATI
+    location: Lima, Peru
+    date: "2019-06"

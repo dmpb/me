@@ -44,10 +44,16 @@ sitio solo hay que editar estos archivos:
 | `content/experience/*.yml`  | Un archivo por empleo (`start`/`end` en `AAAA-MM`, sin `end` = actual) |
 | `content/skills/*.yml`      | Un archivo por grupo de conocimientos (`order` define el orden)  |
 | `content/certificates/*.yml`| Un archivo por certificado (imagen en `public/certificates/`)    |
-| `content/projects/*.md`     | Un archivo por proyecto: frontmatter + descripción en Markdown   |
+| `content/projects/*.md`     | Un archivo por proyecto: frontmatter + caso de estudio en Markdown |
+| `content/en/**`             | La versión en inglés de todo lo anterior (salvo certificados), con los mismos nombres de archivo |
 
 Frontmatter de un proyecto: `title`, `description`, `slug`, `order`, `featured` (aparece en
-la página de inicio), `stack`, `image` (en `public/projects/`), `demo` y `repo` (opcionales).
+la página de inicio), `archived` (práctica de estudio: sin página propia), `area`, `role`,
+`year`, `outcome`, `stack`, `image` (en `public/projects/`), `demo` y `repo` (opcionales).
+
+El sitio está en español (`/`) y en inglés (`/en/`). Los textos de la interfaz están en
+`i18n/locales/`. La página `/cv` genera el CV imprimible a partir de este mismo contenido.
+Un workflow semanal (`.github/workflows/links.yml`) revisa que los enlaces sigan vivos.
 
 ## Estructura
 
@@ -57,7 +63,8 @@ la página de inicio), `stack`, `image` (en `public/projects/`), `demo` y `repo`
 - `app/composables/` acceso al contenido y tema claro/oscuro
 - `app/utils/` formato de fechas y rutas públicas
 - `app/assets/css/` estilos globales (Tailwind 4)
-- `content/` contenido del sitio (YAML y Markdown)
+- `content/` contenido del sitio (YAML y Markdown); `content/en/`, en inglés
+- `i18n/locales/` textos de la interfaz en español e inglés
 - `public/` imágenes y archivos estáticos
 - `docker/` configuración de nginx
 - `.claude/skills/portfolio-design/` sistema de diseño del sitio

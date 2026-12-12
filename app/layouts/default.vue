@@ -1,10 +1,10 @@
 <template>
   <div class="flex min-h-screen flex-col">
-    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <a href="#contenido" class="skip-link print:hidden">{{ t("layout.skip") }}</a>
 
-    <header class="sticky top-0 z-50 border-b border-rule bg-paper/90 backdrop-blur-sm">
+    <header class="sticky top-0 z-50 border-b border-rule bg-paper/90 backdrop-blur-sm print:hidden">
       <div class="wrap flex h-16 items-center justify-between gap-4">
-        <NuxtLink to="/" class="type-display text-lg tracking-tight" aria-label="Daniel Ponce, inicio">
+        <NuxtLink :to="localePath('/')" class="type-display text-lg tracking-tight" :aria-label="t('nav.homeAria')">
           Daniel Ponce
         </NuxtLink>
         <NavLinks />
@@ -15,13 +15,13 @@
       <slot />
     </main>
 
-    <footer class="border-t border-rule py-8 text-sm text-muted">
+    <footer class="border-t border-rule py-8 text-sm text-muted print:hidden">
       <div class="wrap flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <p>© {{ year }} Daniel Marcelo Espinoza Ponce</p>
         <p>
-          Hecho con Nuxt.
+          {{ t("layout.builtWith") }}
           <a href="https://github.com/dmpb/me" target="_blank" rel="noopener noreferrer" class="link">
-            Ver el código de este sitio
+            {{ t("layout.source") }}
           </a>
         </p>
       </div>
@@ -31,6 +31,11 @@
 
 <script setup lang="ts">
 const year = new Date().getFullYear();
+
+const { t, locale } = useI18n();
+const localePath = useLocalePath();
+
+useHead({ htmlAttrs: { lang: () => (locale.value === "en" ? "en" : "es") } });
 </script>
 
 <style scoped>

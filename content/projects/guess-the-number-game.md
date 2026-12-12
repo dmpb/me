@@ -4,6 +4,7 @@ description: Juego interactivo desarrollado con JavaScript donde el usuario debe
 image: guessthenumber.png
 slug: guess-the-number-game
 order: 8
+archived: true
 stack:
   - HTML
   - CSS

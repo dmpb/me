@@ -1,0 +1,114 @@
+{
+  "nav": {
+    "label": "Principal",
+    "home": "Inicio",
+    "projects": "Proyectos",
+    "certificates": "Certificados",
+    "cv": "CV",
+    "homeAria": "Daniel Ponce, inicio",
+    "theme": "Tema: {name}. Cambiar tema",
+    "themeTitle": "Tema: {name}",
+    "themes": { "light": "claro", "dark": "oscuro", "system": "del sistema" },
+    "switchLocale": "Read in English",
+    "switchLocaleShort": "EN"
+  },
+  "layout": {
+    "skip": "Saltar al contenido",
+    "builtWith": "Hecho con Nuxt.",
+    "source": "Ver el código de este sitio"
+  },
+  "hero": {
+    "avatarAlt": "Ilustración de {name}",
+    "here": "Estás aquí",
+    "lot": "Lote {number}",
+    "available": "Disponible",
+    "browse": "Recorrer proyectos",
+    "write": "Escribirme",
+    "cv": "Ver CV",
+    "scale": "Escala 1 : {years} años · {companies} empresas",
+    "workedFor": "He trabajado para: "
+  },
+  "projects": {
+    "title": "Plano de proyectos",
+    "intro": "Cada lote es un producto que diseñé y construí completo. Los marcados en ámbar están en producción y puedes visitarlos.",
+    "all": "Ver todos los proyectos",
+    "live": ", en producción",
+    "detail": "Ver detalle",
+    "demo": "Ver demo",
+    "code": "Ver código",
+    "of": " de {title}",
+    "newTab": " de {title} (abre en otra pestaña)",
+    "stack": "Tecnologías",
+    "screenshot": "Captura de {title}",
+    "back": "Todos los proyectos",
+    "otherProjects": "Otros proyectos",
+    "prev": "Proyecto anterior",
+    "next": "Siguiente proyecto",
+    "facts": { "year": "Año", "role": "Rol", "outcome": "Resultado" },
+    "pageTitle": "Proyectos",
+    "pageDescription": "Aplicaciones que he construido, desde sistemas para clientes hasta proyectos personales. Cada una incluye su stack y, cuando existe, la demo o el código.",
+    "listLabel": "Lista de proyectos",
+    "practice": "Prácticas",
+    "practiceIntro": "Ejercicios de estudio, sin página propia. El código está en GitHub.",
+    "seoTitle": "Proyectos - Daniel Ponce",
+    "seoDescription": "Proyectos de Daniel Ponce: dashboards con Next.js, pasarelas de pago con Laravel y Vue, un chatbot de recomendaciones con IA y más, con su stack, demo y código.",
+    "detailSeoTitle": "{title} - Proyecto de Daniel Ponce",
+    "notFound": "Proyecto no encontrado"
+  },
+  "experience": {
+    "title": "La ruta",
+    "intro": "{stops} en {years} años, de la facturación electrónica a plataformas para grandes marcas.",
+    "stop": "parada",
+    "stops": "paradas",
+    "years": "años",
+    "of": "de"
+  },
+  "skills": {
+    "title": "Leyenda técnica",
+    "education": "Formación: {title}, {institution} ({year}).",
+    "certificates": "Ver certificados"
+  },
+  "contact": {
+    "title": "Estás aquí. ¿Siguiente lote?",
+    "copy": "Copiar correo",
+    "copied": "Correo copiado",
+    "copiedLive": "Correo copiado al portapapeles",
+    "cv": "Ver CV"
+  },
+  "certificates": {
+    "title": "Certificados",
+    "description": "Cursos y rutas de formación que he completado. Haz clic en un certificado para verlo completo.",
+    "listLabel": "Lista de certificados",
+    "alt": "Certificado: {title}",
+    "open": "Ver el certificado en tamaño completo (abre en otra pestaña)",
+    "seoTitle": "Certificados - Daniel Ponce",
+    "seoDescription": "Certificados de formación de Daniel Ponce en desarrollo frontend con Vue.js, backend con PHP y WordPress."
+  },
+  "cv": {
+    "intro": "Versión imprimible de mi CV, generada con el mismo contenido de este sitio.",
+    "download": "Descargar PDF",
+    "contact": "Contacto",
+    "skills": "Conocimientos",
+    "education": "Formación",
+    "achievements": "Logros",
+    "experience": "Experiencia",
+    "projects": "Proyectos destacados",
+    "seoTitle": "CV - Daniel Ponce, Desarrollador Full Stack",
+    "seoDescription": "CV de Daniel Ponce, desarrollador Full Stack en Lima, Perú: experiencia, conocimientos y proyectos. Versión imprimible en PDF."
+  },
+  "home": {
+    "seoTitle": "Daniel Ponce - Desarrollador Full Stack en Lima, Perú",
+    "seoDescription": "Desarrollador Full Stack con 5 años de experiencia en Laravel, Vue, React, Next.js y despliegue en AWS. Proyectos, experiencia y contacto."
+  },
+  "seo": {
+    "imageAlt": "Daniel Marcelo Espinoza Ponce, desarrollador Full Stack"
+  },
+  "error": {
+    "label": "Error {code}",
+    "notFoundTitle": "Esta página no existe",
+    "notFoundText": "Revisa la dirección o vuelve al inicio para ver mis proyectos.",
+    "title": "Algo salió mal",
+    "text": "Recarga la página. Si el error continúa, vuelve al inicio.",
+    "back": "Volver al inicio"
+  }
+}

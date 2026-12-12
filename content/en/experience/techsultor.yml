@@ -1,0 +1,13 @@
+company: Techsultor
+role: Full Stack Developer
+location: Lima
+mode: Remote (Peru)
+start: "2023-04"
+end: "2024-02"
+summary: Online stores, restaurant management systems and e-learning platforms; BBVA payments via API and deployments on AWS and DigitalOcean.
+highlights:
+  - Websites and online stores with WordPress and WooCommerce.
+  - Restaurant management systems with orders, deliveries and back-office control.
+  - E-learning platforms with users, roles, courses and assignments.
+  - BBVA payment integration through its APIs.
+  - Application deployments on AWS, DigitalOcean and other cloud providers.

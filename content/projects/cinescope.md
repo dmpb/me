@@ -1,102 +1,51 @@
 ---
 title: CineScope
-description: Aplicación web inspirada en Netflix para explorar películas en tiempo real con una experiencia moderna, rápida y responsive.
+description: Catálogo de películas inspirado en Netflix que consume la API de TMDb, con renderizado en servidor e ISR para cargar rápido sin perder datos actualizados.
 image: cinescope.png
 area: Catálogo
 slug: cinescope
-order: 2
+order: 3
 featured: true
+role: Desarrollo frontend, en solitario
+year: "2026"
+outcome: Home que se sigue mostrando aunque falle una de sus fuentes de datos.
 stack:
   - Next.js
   - React
   - TypeScript
   - Tailwind CSS
+  - Playwright
 demo: https://cine-scope-hazel.vercel.app
+repo: https://github.com/dmpb/CineScope
 ---
 
-CineScope es una aplicación web inspirada en Netflix que permite explorar películas de forma dinámica utilizando datos en tiempo real.
+## El problema
 
-El proyecto está enfocado en ofrecer una experiencia de usuario moderna, rápida y visualmente atractiva, aplicando buenas prácticas de desarrollo frontend, arquitectura limpia y optimización de rendimiento.
+Un catálogo de películas tiene que mostrar decenas de listas (tendencias, populares, por género) y
+cada una es una llamada a una API externa. Si todo se pide desde el navegador, la portada tarda en
+aparecer; si se genera solo al publicar, los datos quedan viejos.
 
-## Funcionalidades
+## Qué construí
 
-- Navegación por categorías (Tendencias, Populares, Mejor valoradas)
-- Búsqueda dinámica de películas
-- Vista detallada de cada película
-- Interfaz moderna inspirada en Netflix
-- Carga optimizada de datos (ISR)
-- Diseño completamente responsive
+Una aplicación en Next.js (App Router) para explorar películas: portada con una película destacada
+y su tráiler, filas por categoría y por género, búsqueda dinámica y una vista de detalle por película.
+Todo es responsive y está pensado para recorrerse rápido, como un servicio de streaming.
 
-## Tecnologías
+## Decisiones técnicas
 
-- Next.js (App Router)
-- React
-- Tailwind CSS
-- API de TMDb
-- Docker (entorno de desarrollo)
+- **Server Components e ISR.** Las listas se obtienen en el servidor y se regeneran cada cierto
+  tiempo: el usuario recibe HTML ya armado y los datos se renuevan sin volver a desplegar.
+- **Una capa propia sobre TMDb.** Los componentes no conocen la API: piden datos a un módulo que
+  centraliza las llamadas, la autenticación y la forma de los datos. Cambiar de proveedor toca un solo lugar.
+- **Render parcial ante fallos.** Cada bloque de la portada se pide por separado; si uno falla, la
+  página se muestra igual sin ese bloque y el servidor registra cuál falló y cuánto tardó cada uno.
 
-## Conceptos clave
+## Calidad
 
-Este proyecto demuestra:
+Lint, chequeo de tipos y tests antes de cada cambio, y pruebas de humo con Playwright para los flujos
+principales: de la portada al detalle y la búsqueda por parámetro en la URL. El entorno de desarrollo
+corre en Docker para que sea igual en cualquier máquina.
 
-- Uso de Server Components en Next.js
-- Incremental Static Regeneration (ISR)
-- Arquitectura escalable y modular
-- Consumo y abstracción de APIs
-- Diseño basado en componentes reutilizables
+## Qué haría distinto
 
-## Entorno de desarrollo
-
-El proyecto utiliza Docker para garantizar un entorno de desarrollo consistente y reproducible.
-
-```bash
-cp .env.example .env.local
-# Edita .env.local y pega tu Read Access Token y (opcional) API Key de TMDb
-docker compose up --build
-```
-
-Luego abre:
-
-- http://localhost:3000
-
-Variables en `.env.local` (no se suben a git):
-
-- `TMDB_BEARER_TOKEN` (obligatorio para la capa `tmdb`)
-- `TMDB_API_KEY` (opcional; la app actual usa solo Bearer)
-
-No hace falta un archivo `.env` aparte: Next.js y Docker usan `.env.local` según las reglas del proyecto.
-
-## Validaciones de calidad
-
-Ejecuta estos comandos antes de abrir PR:
-
-```bash
-docker compose exec web npm run lint
-docker compose exec web npm run type-check
-docker compose exec web npm run test
-```
-
-## Smoke E2E (Playwright)
-
-Se incluyen pruebas smoke para los flujos criticos:
-
-- Home -> Detail
-- Search con query param
-
-Ejecucion local:
-
-```bash
-docker compose build web
-docker compose up -d web
-docker compose exec web npm run test:e2e:docker
-```
-
-## Diagnóstico Home
-
-La orquestación de Home registra tiempos por bloque en logs server-side con prefijo `"[home]"`:
-
-- `trending`, `popular`, `top-rated`, `now-playing`, `upcoming`, `genres`
-- `genre-<id>` para rails por género
-- `featured-detail` y `featured-trailer`
-
-Si una fuente falla, Home mantiene render parcial y registra el bloque afectado sin romper toda la página.
+Agregaría desde el inicio caché compartida entre bloques: varias filas piden datos que se solapan.

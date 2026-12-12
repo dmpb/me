@@ -4,6 +4,7 @@ description: API REST desarrollada con Laravel para simular un backend real y fa
 image: jsonplaceholder.png
 slug: jsonplaceholder
 order: 5
+year: "2021"
 stack:
   - Laravel
   - Vue.js
@@ -13,16 +14,13 @@ stack:
 repo: https://github.com/dmpb/jsonplaceholder
 ---
 
-
-## Descripción del Proyecto
+## Descripción del proyecto
 
 JSONPlaceholder es una **API REST diseñada para simular un backend real**, permitiendo a desarrolladores probar aplicaciones frontend o integraciones con servicios HTTP.
 
 El proyecto reproduce el comportamiento típico de una API utilizada en aplicaciones web modernas.
 
----
-
-## Recursos Disponibles
+## Recursos disponibles
 
 | Endpoint | Registros |
 |--------|--------|
@@ -30,8 +28,6 @@ El proyecto reproduce el comportamiento típico de una API utilizada en aplicaci
 | /posts | 60 |
 | /comments | 260 |
 | /todos | 20 |
-
----
 
 ## Operaciones HTTP
 
@@ -43,8 +39,3 @@ El proyecto reproduce el comportamiento típico de una API utilizada en aplicaci
 | PUT | /todos/1 |
 | DELETE | /todos/1 |
 
----
-
-## Repositorio
-
-https://github.com/dmpb/jsonplaceholder

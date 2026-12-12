@@ -219,6 +219,30 @@ html[data-theme="dark"] {
   @apply rounded-xl;
 }
 
+/* Impresión (página /cv): A4, siempre con los colores del tema claro y con las franjas de color. */
+@page {
+  size: A4;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  html[data-theme="dark"] {
+    color-scheme: light;
+    --paper: #eef2f7;
+    --surface: #ffffff;
+    --ink: #0e1a2b;
+    --muted: #5b6b82;
+    --rule: #c9d3e0;
+    --band: #14284a;
+    --accent-ink: #8a5300;
+    background: #ffffff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    font-size: 13px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

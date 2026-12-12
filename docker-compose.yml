@@ -6,6 +6,14 @@ services:
       target: dev
     ports:
       - "3000:3000"
+    # node_modules vive en un volumen propio que sobrevive a los rebuilds de la imagen.
+    # Al arrancar se reinstala con `npm ci` (no modifica el lockfile) solo si
+    # package-lock.json cambió desde la última instalación.
+    command: >-
+      sh -c 'h=$$(md5sum package-lock.json | cut -d" " -f1);
+      [ "$$h" = "$$(cat node_modules/.lock-hash 2>/dev/null)" ] ||
+      { npm ci --no-audit --no-fund && echo "$$h" > node_modules/.lock-hash; };
+      exec npm run dev'
     volumes:
       - .:/app
       - /app/node_modules

@@ -4,6 +4,7 @@ description: Aplicación web para gestión de tareas desarrollada con Vue.js que
 image: todoapp.png
 slug: todo-app
 order: 6
+archived: true
 stack:
   - Vue.js
   - JavaScript

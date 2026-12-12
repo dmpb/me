@@ -1,0 +1,12 @@
+group: Herramientas y otros
+order: 6
+items:
+  - "Git y GitHub"
+  - "Vite"
+  - "Webpack"
+  - "Jest"
+  - "Figma"
+  - "Power Automate"
+  - "WordPress y WooCommerce"
+  - "SEO técnico"
+  - "ERP y facturación electrónica"

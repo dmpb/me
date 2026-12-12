@@ -1,0 +1,11 @@
+company: Impulse World
+role: Full Stack Developer
+location: Lima
+mode: Remote (USA)
+start: "2024-03"
+end: "2024-05"
+summary: Full stack development with Laravel, Inertia.js, Vue.js and React for a US-based team, working closely with its UX/UI design team.
+highlights:
+  - Development and maintenance of web applications with Laravel, Inertia.js, Vue.js and React for a US-based team.
+  - Building interfaces from the UX/UI team's designs.
+  - Diagnosing and fixing production bugs to keep the applications stable.

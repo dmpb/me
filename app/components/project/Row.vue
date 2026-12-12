@@ -17,7 +17,7 @@
     />
     <div v-else-if="thumbnail" class="hidden md:block" aria-hidden="true"></div>
     <component :is="headingTag" class="text-[1.25rem] font-bold" style="font-stretch: 110%">
-      <NuxtLink :to="`/projects/${project.slug}`" class="hover:text-accent-ink">
+      <NuxtLink :to="localePath(`/projects/${project.slug}`)" class="hover:text-accent-ink">
         {{ project.title }}
       </NuxtLink>
     </component>
@@ -37,4 +37,6 @@ withDefaults(
   defineProps<{ project: ProjectsCollectionItem; thumbnail?: boolean; headingTag?: "h2" | "h3" }>(),
   { headingTag: "h3" }
 );
+
+const localePath = useLocalePath();
 </script>

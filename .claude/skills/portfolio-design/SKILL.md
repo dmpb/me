@@ -105,6 +105,8 @@ Alineado a la izquierda, `max-width: 72rem` (`.wrap`).
 └──────────────────────────────────────────────────────────┘
 ```
 
+- Los proyectos con `archived: true` (ejercicios de estudio) no tienen página de detalle ni entran
+  al sitemap: aparecen al final de `/projects` en la lista breve "Prácticas".
 - Los proyectos destacados son lotes numerados ("Lote 01"): el número es su posición en la manzana
   (orden de `order`), no un ranking. En `/projects` siguen las filas (`ProjectRow`).
 - Un proyecto sin captura muestra `ProjectLotPlan` (manzana de lotes ilustrada).
@@ -130,7 +132,9 @@ Alineado a la izquierda, `max-width: 72rem` (`.wrap`).
 
 El CV contiene datos que **nunca** se publican en el sitio ni en los metadatos:
 DNI, teléfono y fecha de nacimiento. Solo se muestran el correo, LinkedIn y GitHub.
-El sitio no ofrece el CV en PDF para descargar.
+El CV público es la página `/cv` (`app/pages/cv.vue`), generada desde `content/` con estilos de
+impresión A4 (botón "Descargar PDF" → `window.print()`); el PDF de `docs/` nunca se publica.
+`test/privacy.spec.ts` falla si en `content/` aparece un DNI, un teléfono o una fecha de nacimiento.
 
 ## Calidad mínima
 
@@ -154,6 +158,16 @@ El sitio no ofrece el CV en PDF para descargar.
 
 ## Notas de implementación
 
+- Idiomas (`@nuxtjs/i18n`, `prefix_except_default`): español en `/`, inglés en `/en/`. Los textos de
+  la interfaz van en `i18n/locales/es.json` y `en.json` (mismas claves); nunca texto fijo en los
+  componentes. El contenido en inglés vive en `content/en/` con los mismos nombres de archivo y slugs,
+  en las colecciones `*_en`; `useLocalizedCollection()` (`app/composables/usePortfolio.ts`) elige la
+  colección. Al agregar un proyecto o empleo, crear también su versión en `content/en/`. Los
+  certificados son los mismos en ambos idiomas. Los enlaces internos usan `useLocalePath()`, y las
+  fechas, `formatMonth`/`formatPeriod`/`formatDay` con el `locale` activo.
+- En móvil, la navegación oculta "Inicio" (el logo lleva al inicio) para que quepan el selector de
+  idioma y el de tema en 360 px.
+
 - Utilidades propias en `main.css`: `type-display`, `section-title`, `plan-title`, `link`,
   `btn-primary`, `btn-ghost`, `btn-ink`, `lot-marker` (rombo; el fondo lo pone quien lo usa),
   `plan-grid` (cuadrícula del hero) y el contenedor `.wrap`.
@@ -166,7 +180,7 @@ El sitio no ofrece el CV en PDF para descargar.
   proyectos destacados se ubican en los cuatro lugares de `spots` en `Hero.vue` (coordenadas del
   viewBox); `side: "left"` pone la etiqueta a la izquierda para no salirse por la derecha.
 - `HomeContours` genera las curvas en SVG (viewBox 1440×900, `slice`); el color sale de `currentColor`.
-- Textos del hero desde `content/profile.yml` (`displayName`, `tagline`, `coordinates`); el resumen
+- Textos del hero desde `content/profile.yml` (`displayName`, `tagline`, `coordinates`, `availability`); el resumen
   de cada empleo en `summary` y el tipo de proyecto en `area`.
 - `.project-content` está fuera de las capas de Tailwind a propósito: los estilos de `prose` viven
   en la capa `utilities` y ganarían a cualquier regla en `components`.

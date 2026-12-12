@@ -13,4 +13,10 @@ describe("format", () => {
   it("formatea fechas completas", () => {
     expect(formatDay("2022-01-31")).toBe("31 de enero de 2022");
   });
+
+  it("formatea en inglés", () => {
+    expect(formatMonth("2024-06", "en")).toBe("Jun 2024");
+    expect(formatPeriod("2024-06", undefined, "en")).toBe("Jun 2024 – present");
+    expect(formatDay("2022-01-31", "en")).toBe("January 31, 2022");
+  });
 });

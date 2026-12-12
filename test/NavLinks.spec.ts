@@ -13,6 +13,15 @@ describe("NavLinks", () => {
     ]);
   });
 
+  it("enlaza a la versión en inglés de la página actual", async () => {
+    const wrapper = await mountSuspended(NavLinks);
+    const locale = wrapper.get('[data-test="locale"]');
+
+    expect(locale.text()).toBe("EN");
+    expect(locale.attributes("href")).toMatch(/\/en$/);
+    expect(locale.attributes("hreflang")).toBe("en");
+  });
+
   it("cambia el tema al pulsar el botón", async () => {
     const wrapper = await mountSuspended(NavLinks);
     const toggle = wrapper.get("button.theme-toggle");

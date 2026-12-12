@@ -17,14 +17,14 @@
             densities="x1 x2"
             fetchpriority="high"
             preload
-            :alt="`Ilustración de ${profile.displayName}`"
+            :alt="t('hero.avatarAlt', { name: profile.displayName })"
             class="avatar-ring h-60 w-60"
           />
           <figcaption
             class="absolute left-[calc(100%+1.75rem)] top-2 flex w-max flex-col gap-0.5 rounded border border-rule bg-paper/90 px-3 py-2 text-[0.8125rem] text-muted"
           >
             <span class="flex items-center gap-2">
-              <span class="lot-marker bg-accent" aria-hidden="true"></span>Estás aquí
+              <span class="lot-marker bg-accent" aria-hidden="true"></span>{{ t("hero.here") }}
             </span>
             <span class="text-[0.9375rem] font-bold text-ink">{{ profile.displayName }}</span>
           </figcaption>
@@ -33,14 +33,14 @@
         <NuxtLink
           v-for="lot in lots"
           :key="lot.slug"
-          :to="`/projects/${lot.slug}`"
+          :to="localePath(`/projects/${lot.slug}`)"
           class="map-lot group pointer-events-auto"
           :class="lot.side === 'left' ? 'flex-row-reverse' : ''"
           :style="{ left: `${(lot.x / 1440) * 100}%`, top: `${(lot.y / 900) * 100}%` }"
         >
           <span class="lot-marker mt-1" :class="lot.live ? 'bg-accent' : 'bg-paper'" aria-hidden="true"></span>
           <span class="flex flex-col gap-0.5 rounded border border-rule bg-paper/90 px-3 py-2 transition-colors group-hover:border-ink">
-            <span class="text-xs text-muted">Lote {{ lot.number }}</span>
+            <span class="text-xs text-muted">{{ t("hero.lot", { number: lot.number }) }}</span>
             <span class="text-lg font-bold leading-tight group-hover:text-accent-ink" style="font-stretch: 112%">
               {{ lot.title }}
             </span>
@@ -62,7 +62,9 @@
         />
         <p class="mb-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.9375rem] text-muted">
           <span v-if="profile.available" class="lot-marker bg-accent" aria-hidden="true"></span>
-          <span v-if="profile.available">Disponible ·</span>
+          <span v-if="profile.available">
+            {{ t("hero.available") }}<template v-if="profile.availability"> · {{ profile.availability }}</template> ·
+          </span>
           <span>{{ profile.location }}<template v-if="profile.coordinates"> · {{ profile.coordinates }}</template></span>
         </p>
 
@@ -75,8 +77,9 @@
         </p>
 
         <div class="mt-9 flex flex-wrap items-center gap-3">
-          <a href="#proyectos" class="btn-ink">Recorrer proyectos</a>
-          <a :href="`mailto:${profile.email}`" class="btn-ghost">Escribirme</a>
+          <a href="#proyectos" class="btn-ink">{{ t("hero.browse") }}</a>
+          <a :href="`mailto:${profile.email}`" class="btn-ghost">{{ t("hero.write") }}</a>
+          <NuxtLink :to="localePath('/cv')" class="link ml-2 font-semibold">{{ t("hero.cv") }}</NuxtLink>
         </div>
       </div>
     </div>
@@ -85,9 +88,9 @@
       <div
         class="flex flex-col gap-2 border-t border-rule pb-7 pt-5 text-sm text-muted md:flex-row md:justify-between md:gap-10"
       >
-        <p>Escala 1 : {{ profile.yearsOfExperience }} años · {{ companies }} empresas</p>
+        <p>{{ t("hero.scale", { years: profile.yearsOfExperience, companies }) }}</p>
         <p v-if="profile.clients.length">
-          <span class="sr-only">He trabajado para: </span>{{ profile.clients.join(" · ") }}
+          <span class="sr-only">{{ t("hero.workedFor") }}</span>{{ profile.clients.join(" · ") }}
         </p>
       </div>
     </div>
@@ -103,6 +106,9 @@ const props = withDefaults(
   defineProps<{ profile: ProfileCollectionItem; companies: number; projects?: ProjectsCollectionItem[] }>(),
   { projects: () => [] }
 );
+
+const { t } = useI18n();
+const localePath = useLocalePath();
 
 const nameLines = computed(() => props.profile.displayName.split(" "));
 

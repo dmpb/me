@@ -1,60 +1,49 @@
 ---
 title: Paymolt
-description: Aplicación web que permite generar enlaces de pago para aceptar pagos con tarjetas de crédito o débito mediante la integración con la pasarela de pagos Culqi.
+description: Enlaces de pago para que pequeños negocios cobren con tarjeta por internet, integrados con la pasarela Culqi y sin tocar los datos de las tarjetas.
 image: paymolt.png
 area: Pagos
 slug: paymolt
-order: 3
+order: 4
 featured: true
+role: Desarrollo full stack, en solitario
+year: "2021"
+outcome: Cobros con tarjeta sin que la aplicación almacene datos sensibles.
 stack:
   - Laravel
   - Vue.js
   - Inertia.js
   - Tailwind CSS
-  - REST API
+  - Culqi
 repo: https://github.com/dmpb/paymolt
 ---
 
+## El problema
 
-## Descripción del Proyecto
+Muchos vendedores pequeños quieren cobrar con tarjeta por internet, pero no tienen una tienda en
+línea ni pueden construir una integración de pagos. Lo que necesitan es algo que puedan mandar por
+WhatsApp: un enlace con el monto que el cliente abre y paga.
 
-Paymolt es una aplicación web que permite generar **enlaces de pago para aceptar pagos en línea utilizando tarjetas de crédito o débito**.
+## Qué construí
 
-El objetivo principal del proyecto es ofrecer una solución simple para vendedores o negocios que desean cobrar por internet sin necesidad de desarrollar una infraestructura compleja de pagos.
+Una aplicación en Laravel con Vue e Inertia donde el vendedor crea un enlace de pago con el monto y
+el concepto, lo comparte y ve el resultado de cada cobro en un panel.
 
-La aplicación permite crear formularios de pago dinámicos que pueden compartirse mediante un enlace, facilitando el proceso de cobro para productos o servicios.
-
-Paymolt funciona como una capa de integración con **Culqi**, una pasarela de pagos utilizada para procesar las transacciones de forma segura.
-
-El sistema genera el enlace de pago y gestiona el flujo de la transacción mientras que el procesamiento del dinero es realizado directamente por la pasarela de pago.
-
-Esto garantiza que la aplicación **no tenga acceso directo al dinero ni a los datos sensibles de las tarjetas**.
-
----
-
-## Problema que Resuelve
-
-Muchos pequeños negocios o vendedores desean aceptar pagos con tarjeta en internet, pero no cuentan con una solución técnica para hacerlo.
-
-Paymolt simplifica este proceso permitiendo:
-
-- Generar enlaces de pago rápidamente
-- Compartir enlaces de cobro con clientes
-- Procesar pagos mediante tarjeta
-- Centralizar la gestión de cobros
-
----
-
-## Funcionamiento General
-
-1. El usuario crea un enlace de pago indicando el monto.
-2. El sistema genera un formulario de pago.
-3. El cliente accede al enlace.
+1. El vendedor crea el enlace.
+2. El sistema genera un formulario de pago para ese enlace.
+3. El cliente lo abre y paga con tarjeta de crédito o débito.
 4. Culqi procesa el pago.
-5. El sistema registra el resultado de la transacción.
+5. Paymolt registra el resultado y lo muestra al vendedor.
 
----
+## Decisiones técnicas
 
-## Repositorio
+- **La tarjeta nunca pasa por el servidor.** El formulario de Culqi tokeniza la tarjeta en el
+  navegador; Paymolt solo recibe un token y el resultado. Así la aplicación no guarda ni ve datos
+  sensibles, y el dinero va directo de la pasarela al vendedor.
+- **Laravel con Inertia.** Un solo proyecto con las rutas y la lógica en Laravel y las vistas en
+  Vue, sin mantener una API y un frontend por separado.
 
-https://github.com/dmpb/paymolt
+## Qué haría distinto
+
+Usaría los webhooks de la pasarela para confirmar cada pago en el servidor, en lugar de depender
+solo de la respuesta que llega al navegador.

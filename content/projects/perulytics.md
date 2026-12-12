@@ -1,100 +1,59 @@
 ---
 title: Perulytics
-description: Dashboard interactivo para visualizar en tiempo real las tendencias de la disputa electoral en Perú, con foco en la batalla por el segundo lugar entre los candidatos.
+description: Plataforma que seguía en tiempo real el conteo de la elección presidencial peruana de 2026, con foco en la disputa por el segundo lugar y el pase a la segunda vuelta.
 image: perulytics.png
 area: Datos en tiempo real
 slug: perulytics
 order: 1
 featured: true
+role: Diseño y desarrollo full stack, en solitario
+year: "2026"
+outcome: Backend y dashboard en producción durante el conteo de la primera vuelta.
 stack:
+  - NestJS
+  - PostgreSQL
+  - Prisma
   - Next.js
-  - React
   - TypeScript
-  - Tailwind CSS
   - Recharts
-demo: https://perulytics-web.vercel.app
+repo: https://github.com/dmpb/Perulytics
 ---
 
-## Características
+## El problema
 
-- **Disputa 10 vs 35** como eje narrativo principal (diferencia de porcentaje, votos y momentum).
-- **Snapshots en tiempo real** con polling automático al backend de Perulytics.
-- **Estado de ingesta y avance de actas** siempre visible en el encabezado.
-- **UI oscura, moderna y minimalista** con efecto glassmorphism y acentos cromáticos por candidato.
-- Construido sobre **Next.js 16 + React 19 + Tailwind CSS 4** y **Recharts** para las visualizaciones.
+En la primera vuelta de 2026 la pregunta no era quién ganaba, sino quién pasaba a la segunda
+vuelta: el segundo lugar se definía por pocos votos y cambiaba con cada actualización de la ONPE.
+La web oficial muestra el estado del momento, pero no cómo evoluciona la diferencia entre dos
+candidatos ni hacia dónde se mueve.
 
-## Stack
+## Qué construí
 
-- [Next.js 16](https://nextjs.org) (App Router)
-- [React 19](https://react.dev)
-- [Tailwind CSS 4](https://tailwindcss.com)
-- [Recharts](https://recharts.org)
-- TypeScript
+Una plataforma de dos piezas:
 
-## Requisitos previos
+- **Backend en NestJS** ([código](https://github.com/dmpb/Perulytics)): consulta los resultados
+  de la ONPE cada dos minutos, guarda cada lectura como un *snapshot* histórico en PostgreSQL y expone
+  una API REST pensada para dashboards: ranking, evolución del voto y comparativas entre candidatos.
+- **Dashboard en Next.js** ([código](https://github.com/dmpb/Perulytics-web)): pone en el centro la
+  disputa por el segundo lugar (diferencia en porcentaje y en votos, y el *momentum* de cada
+  candidato) y muestra siempre el avance de actas procesadas y el estado de la ingesta.
 
-- Node.js 20 o superior
-- npm (o yarn / pnpm / bun)
+## Decisiones técnicas
 
-## Configuración
+- **Guardar snapshots en lugar de solo el último resultado.** La ONPE solo da el estado actual;
+  conservar cada lectura es lo que permite dibujar tendencias y calcular el momentum.
+- **Polling desde el dashboard.** Los datos cambian cada pocos minutos, no cada segundo; consultar
+  la API en intervalos es más simple y robusto que mantener websockets abiertos para algo así.
+- **Ingesta tolerante a fallos.** La fuente no es una API pública documentada y a veces responde
+  con una página anti-bot en lugar de datos. La ingesta detecta cuando no llega JSON, registra el
+  error y espera la siguiente lectura, así la serie histórica no se ensucia; el dashboard muestra
+  siempre el estado de la ingesta.
 
-Crea un archivo `.env.local` en la raíz del proyecto basándote en `.env.example`:
+## Resultado
 
-```bash
-cp .env.example .env.local
-```
+El sistema funcionó durante el conteo de la primera vuelta. Pasada la elección, el despliegue se
+retiró; el código de ambas partes sigue disponible en GitHub.
 
-Variables disponibles:
+## Qué haría distinto
 
-| Variable | Descripción |
-| --- | --- |
-| `NEXT_PUBLIC_API_BASE_URL` | URL base del backend de Perulytics (por defecto, el entorno de producción). |
-
-## Desarrollo local
-
-Instala dependencias y arranca el servidor de desarrollo:
-
-```bash
-npm install
-npm run dev
-```
-
-Abre [http://localhost:3000](http://localhost:3000) para ver el dashboard.
-
-Scripts disponibles:
-
-```bash
-npm run dev     # Servidor de desarrollo
-npm run build   # Build de producción
-npm run start   # Sirve el build de producción
-npm run lint    # Linter (ESLint + next/core-web-vitals)
-```
-
-## Estructura del proyecto
-
-```
-app/
-├── _components/   # Componentes UI del dashboard
-├── _constants/    # Constantes compartidas (estilos por candidato, etc.)
-├── _hooks/        # Hooks de fetching y derivación de datos
-├── _types/        # Tipos TypeScript compartidos
-├── _utils/        # Formateadores y helpers
-├── api/           # Route handlers (proxy al backend)
-├── globals.css    # Estilos globales y utilidades glass
-├── layout.tsx     # Layout raíz
-└── page.tsx       # Dashboard principal
-```
-
-## Despliegue
-
-La aplicación está desplegada en Vercel: [perulytics-web.vercel.app](https://perulytics-web.vercel.app/).
-
-Para desplegar tu propia copia, la forma más sencilla es usar la [plataforma de Vercel](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme). Solo necesitas configurar la variable de entorno `NEXT_PUBLIC_API_BASE_URL` apuntando a tu backend de Perulytics.
-
-Más detalles en la [documentación de despliegue de Next.js](https://nextjs.org/docs/app/building-your-application/deploying).
-
-## Recursos
-
-- [Documentación de Next.js](https://nextjs.org/docs)
-- [Aprende Next.js](https://nextjs.org/learn)
-- [Repositorio de Next.js en GitHub](https://github.com/vercel/next.js)
+Publicaría desde el inicio una versión estática con el histórico completo, para que el proyecto
+siguiera navegable cuando terminara la elección.

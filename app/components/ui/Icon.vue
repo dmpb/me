@@ -43,6 +43,9 @@ const icons = {
   external: { paths: ["M7 17 17 7", "M8 7h9v9"] },
   "arrow-left": { paths: ["M19 12H5", "m12 19-7-7 7-7"] },
   "arrow-right": { paths: ["M5 12h14", "m12 5 7 7-7 7"] },
+  copy: { paths: ["M9 9h11v11H9z", "M5 15H4V4h11v1"] },
+  check: { paths: ["m5 12 5 5 9-10"] },
+  download: { paths: ["M12 4v11", "m7 10 5 5 5-5", "M5 20h14"] },
 } satisfies Record<string, IconDef>;
 
 export type IconName = keyof typeof icons;
