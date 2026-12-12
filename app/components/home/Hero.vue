@@ -54,7 +54,7 @@
           role="figure"
           :aria-label="t('hero.log')"
         >
-          <p class="typed text-muted" style="animation-delay: 0.4s">$ git log --oneline</p>
+          <p class="typed text-muted" style="animation-delay: 0.4s">$ git log --oneline --author=daniel</p>
           <p
             v-for="(commit, i) in profile.commits"
             :key="commit.hash"
