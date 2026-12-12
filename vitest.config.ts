@@ -1,17 +1,11 @@
-import { fileURLToPath, URL } from "node:url";
-import vue from "@vitejs/plugin-vue";
-import { defineConfig } from "vitest/config";
+import { defineVitestConfig } from "@nuxt/test-utils/config";
 
-export default defineConfig({
-  plugins: [vue()],
-  resolve: {
-    alias: {
-      "@": fileURLToPath(new URL("./", import.meta.url)),
-      "~": fileURLToPath(new URL("./", import.meta.url)),
-    },
-  },
+export default defineVitestConfig({
   test: {
-    environment: "jsdom",
+    environment: "nuxt",
     globals: true,
+    include: ["test/**/*.spec.{js,ts}"],
+    // Node 25+ expone un localStorage propio que tapa el de happy-dom.
+    execArgv: ["--no-experimental-webstorage"],
   },
 });

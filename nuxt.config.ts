@@ -2,6 +2,7 @@ import { defineNuxtConfig } from "nuxt/config";
 import tailwindcss from "@tailwindcss/vite";
 
 const url = "https://dmpb.github.io/me";
+const gaId = "G-BR27DERQBP";
 
 export default defineNuxtConfig({
   compatibilityDate: "2026-03-14",
@@ -36,6 +37,18 @@ export default defineNuxtConfig({
       ],
 
       script: [
+        // Aplica el tema guardado antes del primer pintado para evitar el destello.
+        {
+          innerHTML: `(function(){try{var s=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',s==='light'||s==='dark'?s:d);}catch(e){}})();`,
+          tagPosition: "head",
+        },
+        {
+          src: `https://www.googletagmanager.com/gtag/js?id=${gaId}`,
+          async: true,
+        },
+        {
+          innerHTML: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`,
+        },
         {
           src: "https://kit.fontawesome.com/3821d4dff7.js",
           crossorigin: "anonymous",
