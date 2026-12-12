@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{t as e,u as t}from"./D1c6y_nR.js";var n=()=>t(`profile`,()=>e(`profile`).first()),r=()=>t(`experience`,()=>e(`experience`).order(`start`,`DESC`).all()),i=()=>t(`skills`,()=>e(`skills`).order(`order`,`ASC`).all()),a=(n={})=>t(`certificates-${n.featured?`featured`:`all`}`,()=>{let t=e(`certificates`).order(`date`,`DESC`);return n.featured?t.where(`featured`,`=`,!0).all():t.all()}),o=()=>t(`projects`,()=>e(`projects`).order(`order`,`ASC`).all());export{i as a,o as i,r as n,n as r,a as t};

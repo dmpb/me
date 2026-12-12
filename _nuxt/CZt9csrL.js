@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{v as e}from"#entry";var t=new Intl.DateTimeFormat(`es-PE`,{month:`short`,year:`numeric`,timeZone:`UTC`}),n=new Intl.DateTimeFormat(`es-PE`,{day:`numeric`,month:`long`,year:`numeric`,timeZone:`UTC`}),r=e=>new Date(`${e.length===7?`${e}-01`:e}T00:00:00Z`),i=e=>t.format(r(e)).replace(`.`,``),a=(e,t)=>`${i(e)} – ${t?i(t):`actualidad`}`,o=e=>n.format(r(e)),s=t=>`${e().app.baseURL.replace(/\/$/,``)}/${t.replace(/^\//,``).split(`/`).map(encodeURIComponent).join(`/`)}`;export{a as n,s as r,o as t};

@@ -1,0 +1,1 @@
+import{B as e,it as t,t as n,tt as r}from"#entry";var i={};function a(n,i){return r(),e(`li`,null,[t(n.$slots,`default`)])}var o=Object.assign(n(i,[[`render`,a]]),{__name:`ProseLi`});export{o as default};
