@@ -19,5 +19,9 @@
 <script setup lang="ts">
 const { data: certificates } = await useCertificates();
 
-useHead({ title: "Certificados - Daniel Ponce" });
+useSiteSeo({
+  title: "Certificados - Daniel Ponce",
+  description:
+    "Certificados de formación de Daniel Ponce en desarrollo frontend con Vue.js, backend con PHP, WordPress y gestión de negocios.",
+});
 </script>

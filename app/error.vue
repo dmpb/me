@@ -26,5 +26,8 @@ const description = computed(() =>
     : "Recarga la página. Si el error continúa, vuelve al inicio."
 );
 
-useHead({ title: `${props.error.statusCode} - Daniel Ponce` });
+useHead({
+  title: `${props.error.statusCode} - Daniel Ponce`,
+  meta: [{ name: "robots", content: "noindex" }],
+});
 </script>

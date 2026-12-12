@@ -75,8 +75,11 @@ const { data: surround } = await useAsyncData(`project-surround-${slug}`, () =>
 const prev = computed(() => surround.value?.[0] ?? null);
 const next = computed(() => surround.value?.[1] ?? null);
 
-useHead({
-  title: `${project.value.title} - Daniel Ponce`,
-  meta: [{ name: "description", content: project.value.description }],
+useSiteSeo({
+  title: `${project.value.title} - Proyecto de Daniel Ponce`,
+  description: project.value.description,
+  image: project.value.image ? `projects/${project.value.image}` : undefined,
+  imageAlt: project.value.image ? `Captura de ${project.value.title}` : undefined,
+  type: "article",
 });
 </script>

@@ -10,29 +10,16 @@ export default defineNuxtConfig({
   app: {
     baseURL: "/me/",
     head: {
-      title: "Daniel Ponce",
       htmlAttrs: {
         lang: "es",
       },
-      link: [{ rel: "icon", type: "image/x-icon", href: url + "/favicon.ico" }],
+      link: [{ rel: "icon", type: "image/x-icon", href: "/me/favicon.ico" }],
       meta: [
         { charset: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        {
-          name: "description",
-          content: "Hola, me llamo Daniel Ponce",
-        },
         { name: "format-detection", content: "telephone=no" },
-
-        { property: "og:title", content: "Daniel Ponce" },
-        {
-          property: "og:description",
-          content:
-            "Hola, soy un Desarrollador de Software aposionado en crear productos que las personas realmente amen.",
-        },
-        { property: "og:type", content: "article" },
-        { property: "og:url", content: url },
-        { property: "og:image", content: url + "/daniel-ponce-profile.jpg" },
+        { name: "author", content: "Daniel Marcelo Espinoza Ponce" },
+        { name: "theme-color", content: "#14284a" },
       ],
 
       script: [
@@ -52,6 +39,12 @@ export default defineNuxtConfig({
     },
   },
 
+  runtimeConfig: {
+    public: {
+      siteUrl: url,
+    },
+  },
+
   css: ["~/assets/css/main.css"],
 
   modules: ["@nuxt/content", "@nuxt/image"],
@@ -67,5 +60,8 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: "github_pages",
+    prerender: {
+      routes: ["/sitemap.xml"],
+    },
   },
 });

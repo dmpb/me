@@ -17,5 +17,9 @@
 <script setup lang="ts">
 const { data: projects } = await useProjects();
 
-useHead({ title: "Proyectos - Daniel Ponce" });
+useSiteSeo({
+  title: "Proyectos - Daniel Ponce",
+  description:
+    "Proyectos de Daniel Ponce: dashboards con Next.js, pasarelas de pago con Laravel y Vue, mapas 3D inmobiliarios y más, con su stack, demo y código.",
+});
 </script>
