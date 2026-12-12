@@ -3,6 +3,7 @@ role: Desarrollador Full Stack
 location: Lima
 start: "2022-02"
 end: "2023-03"
+summary: ERP, facturación electrónica con Efact, recaudos con BBVA y mapas 3D de lotes a partir de planos de AutoCAD.
 highlights:
   - Optimización y mejora del ERP de la empresa.
   - Facturación electrónica mediante la integración con Efact.

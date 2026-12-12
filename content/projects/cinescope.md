@@ -2,6 +2,7 @@
 title: CineScope
 description: Aplicación web inspirada en Netflix para explorar películas en tiempo real con una experiencia moderna, rápida y responsive.
 image: cinescope.png
+area: Catálogo
 slug: cinescope
 order: 2
 featured: true

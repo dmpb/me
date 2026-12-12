@@ -3,6 +3,7 @@ role: Programador Junior
 location: Lima
 start: "2019-01"
 end: "2019-07"
+summary: Mantenimiento y refuerzo de seguridad del sistema de facturación electrónica.
 highlights:
   - Mantenimiento del sistema de facturación electrónica.
   - Validación y mejora del código para reforzar su seguridad y estructura.

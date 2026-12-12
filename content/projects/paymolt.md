@@ -2,6 +2,7 @@
 title: Paymolt
 description: Aplicación web que permite generar enlaces de pago para aceptar pagos con tarjetas de crédito o débito mediante la integración con la pasarela de pagos Culqi.
 image: paymolt.png
+area: Pagos
 slug: paymolt
 order: 3
 featured: true

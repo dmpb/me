@@ -11,8 +11,13 @@ export default defineContentConfig({
       schema: z.object({
         name: z.string(),
         lastName: z.string(),
+        // Nombre corto del hero, una línea por palabra.
+        displayName: z.string(),
         role: z.string(),
+        // Frase que sigue al rol en el hero.
+        tagline: z.string(),
         location: z.string(),
+        coordinates: z.string().optional(),
         yearsOfExperience: z.number(),
         available: z.boolean(),
         summary: z.string(),
@@ -44,6 +49,8 @@ export default defineContentConfig({
         mode: z.string().optional(),
         start: z.string(),
         end: z.string().optional(),
+        // Una o dos frases para la portada; el detalle va en highlights.
+        summary: z.string().optional(),
         highlights: z.array(z.string()),
       }),
     }),
@@ -78,6 +85,8 @@ export default defineContentConfig({
       schema: z.object({
         title: z.string(),
         description: z.string(),
+        // Tipo de producto, se muestra junto al número de lote en la portada.
+        area: z.string().optional(),
         image: z.string().optional(),
         slug: z.string(),
         order: z.number(),
