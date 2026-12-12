@@ -158,6 +158,16 @@ impresión A4 (botón "Descargar PDF" → `window.print()`); el PDF de `docs/` n
 
 ## Notas de implementación
 
+- Idiomas (`@nuxtjs/i18n`, `prefix_except_default`): español en `/`, inglés en `/en/`. Los textos de
+  la interfaz van en `i18n/locales/es.json` y `en.json` (mismas claves); nunca texto fijo en los
+  componentes. El contenido en inglés vive en `content/en/` con los mismos nombres de archivo y slugs,
+  en las colecciones `*_en`; `useLocalizedCollection()` (`app/composables/usePortfolio.ts`) elige la
+  colección. Al agregar un proyecto o empleo, crear también su versión en `content/en/`. Los
+  certificados son los mismos en ambos idiomas. Los enlaces internos usan `useLocalePath()`, y las
+  fechas, `formatMonth`/`formatPeriod`/`formatDay` con el `locale` activo.
+- En móvil, la navegación oculta "Inicio" (el logo lleva al inicio) para que quepan el selector de
+  idioma y el de tema en 360 px.
+
 - Utilidades propias en `main.css`: `type-display`, `section-title`, `plan-title`, `link`,
   `btn-primary`, `btn-ghost`, `btn-ink`, `lot-marker` (rombo; el fondo lo pone quien lo usa),
   `plan-grid` (cuadrícula del hero) y el contenedor `.wrap`.

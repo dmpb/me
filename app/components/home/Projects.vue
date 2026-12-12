@@ -1,14 +1,11 @@
 <template>
   <section id="proyectos" class="wrap py-20 md:py-30" aria-labelledby="projects-title">
     <div class="mb-14 grid gap-6 md:grid-cols-2 md:items-end md:gap-18">
-      <h2 id="projects-title" class="type-display plan-title">Plano de proyectos</h2>
+      <h2 id="projects-title" class="type-display plan-title">{{ t("projects.title") }}</h2>
       <div class="text-[1.0625rem] text-muted">
-        <p>
-          Cada lote es un producto que diseñé y construí completo. Los marcados en ámbar están en producción y
-          puedes visitarlos.
-        </p>
-        <NuxtLink to="/projects" class="link mt-3 inline-block font-semibold text-ink">
-          Ver todos los proyectos
+        <p>{{ t("projects.intro") }}</p>
+        <NuxtLink :to="localePath('/projects')" class="link mt-3 inline-block font-semibold text-ink">
+          {{ t("projects.all") }}
         </NuxtLink>
       </div>
     </div>
@@ -23,4 +20,7 @@
 import type { ProjectsCollectionItem } from "@nuxt/content";
 
 defineProps<{ projects: ProjectsCollectionItem[] }>();
+
+const { t } = useI18n();
+const localePath = useLocalePath();
 </script>

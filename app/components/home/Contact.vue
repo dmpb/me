@@ -9,7 +9,7 @@
     <div class="wrap relative pb-28 pt-24 md:pt-30">
       <h2 id="contact-title" class="flex items-center gap-2.5 text-[1.0625rem] font-normal text-muted">
         <span class="lot-marker bg-accent" aria-hidden="true"></span>
-        Estás aquí. ¿Siguiente lote?
+        {{ t("contact.title") }}
       </h2>
       <a
         :href="`mailto:${email}`"
@@ -21,12 +21,12 @@
       <div class="mt-10 flex flex-wrap items-center gap-3">
         <button type="button" class="btn-ghost" data-test="copy-email" @click="copyEmail">
           <UiIcon :name="copied ? 'check' : 'copy'" :size="16" />
-          {{ copied ? "Correo copiado" : "Copiar correo" }}
+          {{ copied ? t("contact.copied") : t("contact.copy") }}
         </button>
-        <NuxtLink to="/cv" class="btn-ghost">
-          <UiIcon name="download" :size="16" /> Ver CV
+        <NuxtLink :to="localePath('/cv')" class="btn-ghost">
+          <UiIcon name="download" :size="16" /> {{ t("contact.cv") }}
         </NuxtLink>
-        <span class="sr-only" aria-live="polite">{{ copied ? "Correo copiado al portapapeles" : "" }}</span>
+        <span class="sr-only" aria-live="polite">{{ copied ? t("contact.copiedLive") : "" }}</span>
       </div>
       <ul class="mt-12 flex flex-wrap gap-x-8 gap-y-3 font-bold">
         <li v-for="link in links" :key="link.url">
@@ -42,6 +42,9 @@
 
 <script setup lang="ts">
 const props = defineProps<{ email: string; links: { label: string; url: string }[] }>();
+
+const { t } = useI18n();
+const localePath = useLocalePath();
 
 const copied = ref(false);
 let timer: ReturnType<typeof setTimeout> | undefined;

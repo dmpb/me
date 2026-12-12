@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@nuxt/test-utils": "^4.5.0",
+    "@nuxtjs/i18n": "^10.8.0",
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.2.1",
     "@vue/test-utils": "^2.4.6",

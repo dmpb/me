@@ -2,12 +2,10 @@
   <section id="experiencia" class="bg-band text-band-ink" aria-labelledby="experience-title">
     <div class="wrap py-20 md:py-30">
       <div class="mb-16 grid gap-6 md:mb-18 md:grid-cols-2 md:items-end md:gap-18">
-        <h2 id="experience-title" class="type-display plan-title">La ruta</h2>
+        <h2 id="experience-title" class="type-display plan-title">{{ t("experience.title") }}</h2>
         <p class="text-[1.0625rem] text-band-muted">
           {{ intro }}
-          <template v-if="achievement">
-            {{ achievement.title }}<template v-if="achievement.detail"> de {{ achievement.detail }}</template>.
-          </template>
+          <template v-if="achievementText">{{ achievementText }}</template>
         </p>
       </div>
 
@@ -23,7 +21,7 @@
             aria-hidden="true"
           ></span>
           <div>
-            <p class="text-sm tabular-nums text-band-muted">{{ formatPeriod(job.start, job.end) }}</p>
+            <p class="text-sm tabular-nums text-band-muted">{{ formatPeriod(job.start, job.end, locale) }}</p>
             <h3 class="mt-1.5 text-[1.4375rem] font-extrabold leading-tight" style="font-stretch: 112%">
               {{ job.company }}
             </h3>
@@ -47,12 +45,24 @@ const props = defineProps<{
   achievement?: { title: string; detail?: string };
 }>();
 
-const words = ["cero", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez"];
-const inWords = (n: number) => words[n] ?? String(n);
+const { t, locale } = useI18n();
+
+const words: Record<string, string[]> = {
+  es: ["cero", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez"],
+  en: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+};
+const inWords = (n: number) => (words[locale.value] ?? words.es!)[n] ?? String(n);
+
+const achievementText = computed(() => {
+  const a = props.achievement;
+  if (!a) return "";
+  return a.detail ? `${a.title} ${t("experience.of")} ${a.detail}.` : `${a.title}.`;
+});
 
 const intro = computed(() => {
-  const stops = props.experience.length;
-  const text = `${inWords(stops)} ${stops === 1 ? "parada" : "paradas"} en ${inWords(props.years)} años, de la facturación electrónica a plataformas para grandes marcas.`;
+  const count = props.experience.length;
+  const stops = `${inWords(count)} ${t(count === 1 ? "experience.stop" : "experience.stops")}`;
+  const text = t("experience.intro", { stops, years: inWords(props.years) });
   return text.charAt(0).toUpperCase() + text.slice(1);
 });
 </script>

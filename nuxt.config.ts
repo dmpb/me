@@ -10,9 +10,6 @@ export default defineNuxtConfig({
   app: {
     baseURL: "/me/",
     head: {
-      htmlAttrs: {
-        lang: "es",
-      },
       link: [
         { rel: "icon", type: "image/svg+xml", href: "/me/favicon.svg" },
         { rel: "icon", type: "image/x-icon", href: "/me/favicon.ico", sizes: "32x32" },
@@ -55,7 +52,19 @@ export default defineNuxtConfig({
 
   css: ["~/assets/css/main.css"],
 
-  modules: ["@nuxt/content", "@nuxt/image"],
+  modules: ["@nuxt/content", "@nuxt/image", "@nuxtjs/i18n"],
+
+  // Español en /, inglés en /en/. Los textos de la interfaz están en i18n/locales/;
+  // el contenido en inglés, en content/en/ (colecciones *_en de content.config.ts).
+  i18n: {
+    defaultLocale: "es",
+    strategy: "prefix_except_default",
+    locales: [
+      { code: "es", language: "es-PE", name: "Español", file: "es.json" },
+      { code: "en", language: "en-US", name: "English", file: "en.json" },
+    ],
+    detectBrowserLanguage: false,
+  },
 
   content: {
     build: {

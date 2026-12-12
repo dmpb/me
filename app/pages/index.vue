@@ -21,14 +21,16 @@ const [{ data: profile }, { data: skills }, { data: experience }, { data: projec
   useProjects(),
 ]);
 
-const featuredProjects = computed(() => (projects.value ?? []).filter((p) => p.featured));
+const featuredProjects = computed(() => (projects.value ?? []).filter((p) => p.featured && !p.archived));
 
-const siteUrl = useRuntimeConfig().public.siteUrl;
+const { t } = useI18n();
+
+const siteUrl = useRuntimeConfig().public.siteUrl.replace(/\/$/, "");
+const localePath = useLocalePath();
 
 useSiteSeo({
-  title: "Daniel Ponce - Desarrollador Full Stack en Lima, Perú",
-  description:
-    "Desarrollador Full Stack con 5 años de experiencia en Laravel, Vue, React, Next.js y despliegue en AWS. Proyectos, experiencia y contacto.",
+  title: t("home.seoTitle"),
+  description: t("home.seoDescription"),
   type: "profile",
 });
 
@@ -48,7 +50,7 @@ useHead({
           alternateName: "Daniel Ponce",
           jobTitle: p.role,
           description: p.summary,
-          url: `${siteUrl}/`,
+          url: `${siteUrl}${localePath("/")}`.replace(/\/?$/, "/"),
           image: `${siteUrl}/projects/avatar.png`,
           email: `mailto:${p.email}`,
           address: { "@type": "PostalAddress", addressLocality: "Lima", addressCountry: "PE" },

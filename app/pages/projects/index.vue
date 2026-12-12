@@ -1,10 +1,7 @@
 <template>
   <div>
-    <UiPageHero
-      title="Proyectos"
-      description="Aplicaciones que he construido, desde sistemas para clientes hasta proyectos personales. Cada una incluye su stack y, cuando existe, la demo o el código."
-    />
-    <section class="py-12 md:py-16" aria-label="Lista de proyectos">
+    <UiPageHero :title="t('projects.pageTitle')" :description="t('projects.pageDescription')" />
+    <section class="py-12 md:py-16" :aria-label="t('projects.listLabel')">
       <div class="wrap">
         <div class="border-t border-rule">
           <ProjectRow
@@ -20,9 +17,9 @@
 
     <section v-if="practice.length" class="pb-16 md:pb-24" aria-labelledby="practice-title">
       <div class="wrap">
-        <h2 id="practice-title" class="text-[1.25rem] font-bold" style="font-stretch: 110%">Prácticas</h2>
+        <h2 id="practice-title" class="text-[1.25rem] font-bold" style="font-stretch: 110%">{{ t("projects.practice") }}</h2>
         <p class="mt-1 max-w-[60ch] text-[0.9375rem] text-muted">
-          Ejercicios de estudio, sin página propia. El código está en GitHub.
+          {{ t("projects.practiceIntro") }}
         </p>
         <ul class="mt-6 border-t border-rule">
           <li
@@ -41,14 +38,14 @@
 </template>
 
 <script setup lang="ts">
+const { t } = useI18n();
 const { data: projects } = await useProjects();
 
 const main = computed(() => (projects.value ?? []).filter((p) => !p.archived));
 const practice = computed(() => (projects.value ?? []).filter((p) => p.archived));
 
 useSiteSeo({
-  title: "Proyectos - Daniel Ponce",
-  description:
-    "Proyectos de Daniel Ponce: dashboards con Next.js, pasarelas de pago con Laravel y Vue, un chatbot de recomendaciones con IA y más, con su stack, demo y código.",
+  title: t("projects.seoTitle"),
+  description: t("projects.seoDescription"),
 });
 </script>
