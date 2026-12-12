@@ -1,26 +1,37 @@
 <template>
-  <section id="experiencia" class="py-16 md:py-24" aria-labelledby="experience-title">
-    <div class="wrap">
-      <UiSectionHeading id="experience-title">Experiencia</UiSectionHeading>
+  <section id="experiencia" class="bg-band text-band-ink" aria-labelledby="experience-title">
+    <div class="wrap py-20 md:py-30">
+      <div class="mb-16 grid gap-6 md:mb-18 md:grid-cols-2 md:items-end md:gap-18">
+        <h2 id="experience-title" class="type-display plan-title">La ruta</h2>
+        <p class="text-[1.0625rem] text-band-muted">
+          {{ intro }}
+          <template v-if="achievement">
+            {{ achievement.title }}<template v-if="achievement.detail"> de {{ achievement.detail }}</template>.
+          </template>
+        </p>
+      </div>
 
-      <ol class="border-t border-rule">
+      <ol class="flex flex-col gap-11 border-l-2 border-dashed border-band-muted pl-9">
         <li
           v-for="job in experience"
           :key="job.id"
-          class="grid gap-3 border-b border-rule py-8 md:grid-cols-[12rem_1fr] md:gap-10"
+          class="relative grid gap-x-12 gap-y-2.5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
         >
-          <p class="text-sm tabular-nums text-muted md:pt-1">
-            {{ formatPeriod(job.start, job.end) }}
-          </p>
-          <article>
-            <h3 class="text-[1.25rem] font-bold" style="font-stretch: 110%">{{ job.company }}</h3>
-            <p class="mt-1 text-muted">
-              {{ job.role }}<template v-if="job.mode">, {{ job.mode }}</template>
+          <span
+            class="lot-marker absolute -left-[2.9rem] top-1 h-4! w-4! border-band-ink!"
+            :class="job.end ? 'bg-band' : 'bg-accent'"
+            aria-hidden="true"
+          ></span>
+          <div>
+            <p class="text-sm tabular-nums text-band-muted">{{ formatPeriod(job.start, job.end) }}</p>
+            <h3 class="mt-1.5 text-[1.4375rem] font-extrabold leading-tight" style="font-stretch: 112%">
+              {{ job.company }}
+            </h3>
+            <p class="mt-1 text-[0.9375rem] text-band-muted">
+              {{ job.role }}<template v-if="job.mode"> · {{ job.mode }}</template>
             </p>
-            <ul class="mt-4 max-w-[68ch] list-disc space-y-2 pl-5 marker:text-accent-ink">
-              <li v-for="item in job.highlights" :key="item">{{ item }}</li>
-            </ul>
-          </article>
+          </div>
+          <p class="max-w-[68ch] text-band-ink/90">{{ job.summary ?? job.highlights[0] }}</p>
         </li>
       </ol>
     </div>
@@ -30,5 +41,18 @@
 <script setup lang="ts">
 import type { ExperienceCollectionItem } from "@nuxt/content";
 
-defineProps<{ experience: ExperienceCollectionItem[] }>();
+const props = defineProps<{
+  experience: ExperienceCollectionItem[];
+  years: number;
+  achievement?: { title: string; detail?: string };
+}>();
+
+const words = ["cero", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez"];
+const inWords = (n: number) => words[n] ?? String(n);
+
+const intro = computed(() => {
+  const stops = props.experience.length;
+  const text = `${inWords(stops)} ${stops === 1 ? "parada" : "paradas"} en ${inWords(props.years)} años, de la facturación electrónica a plataformas para grandes marcas.`;
+  return text.charAt(0).toUpperCase() + text.slice(1);
+});
 </script>
