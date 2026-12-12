@@ -1,47 +1,111 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dmpb.github.io/me/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/"/>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://dmpb.github.io/me/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/"/>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://dmpb.github.io/me/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dmpb.github.io/me/en/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dmpb.github.io/me/projects/perulytics/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/perulytics/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/perulytics/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dmpb.github.io/me/en/projects/perulytics/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/perulytics/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/perulytics/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dmpb.github.io/me/projects/asistente-compras-ia/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/asistente-compras-ia/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/asistente-compras-ia/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dmpb.github.io/me/en/projects/asistente-compras-ia/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/asistente-compras-ia/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/asistente-compras-ia/"/>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dmpb.github.io/me/projects/cinescope/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/cinescope/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/cinescope/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dmpb.github.io/me/en/projects/cinescope/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/cinescope/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/cinescope/"/>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dmpb.github.io/me/projects/paymolt/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/paymolt/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/paymolt/"/>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dmpb.github.io/me/projects/mapa-3d-inmobiliaria/</loc>
+    <loc>https://dmpb.github.io/me/en/projects/paymolt/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/paymolt/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/paymolt/"/>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dmpb.github.io/me/projects/jsonplaceholder/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/jsonplaceholder/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/jsonplaceholder/"/>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dmpb.github.io/me/projects/todo-app/</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://dmpb.github.io/me/projects/tic-tac-toe-react/</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://dmpb.github.io/me/projects/guess-the-number-game/</loc>
+    <loc>https://dmpb.github.io/me/en/projects/jsonplaceholder/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/jsonplaceholder/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/jsonplaceholder/"/>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://dmpb.github.io/me/certificates/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/certificates/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/certificates/"/>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://dmpb.github.io/me/en/certificates/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/certificates/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/certificates/"/>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://dmpb.github.io/me/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/cv/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/cv/"/>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://dmpb.github.io/me/en/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/cv/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/cv/"/>
+    <priority>0.5</priority>
   </url>
 </urlset>
