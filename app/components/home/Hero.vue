@@ -1,52 +1,94 @@
 <template>
-  <section class="bg-band text-band-ink" aria-labelledby="hero-title">
-    <div class="wrap pb-14 pt-12 md:pb-20 md:pt-20">
-      <p v-if="profile.available" class="mb-6 flex items-center gap-2 text-sm text-band-muted">
-        <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
-        Disponible para nuevos proyectos
-      </p>
+  <section
+    class="plan-grid relative flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden md:min-h-[52rem]"
+    aria-labelledby="hero-title"
+  >
+    <HomeContours interactive draw class="text-band dark:text-band-muted" />
 
-      <h1 id="hero-title" class="type-display hero-name">
-        <span class="hero-line">{{ profile.name }}</span>
-        <span class="hero-line">{{ profile.lastName }}</span>
-      </h1>
+    <!-- Pantallas anchas: el mapa. Una capa que escala igual que el SVG de las curvas
+         (viewBox 1440×900 con "slice"), para que el avatar y los lotes caigan sobre ellas. -->
+    <div class="pointer-events-none absolute inset-0 hidden [container-type:size] xl:block">
+      <div class="map-plane">
+        <figure class="map-point">
+          <NuxtImg
+            format="webp"
+            src="/projects/avatar.png"
+            sizes="240px"
+            densities="x1 x2"
+            fetchpriority="high"
+            preload
+            :alt="`Ilustración de ${profile.displayName}`"
+            class="avatar-ring h-60 w-60"
+          />
+          <figcaption
+            class="absolute left-[calc(100%+1.75rem)] top-2 flex w-max flex-col gap-0.5 rounded border border-rule bg-paper/90 px-3 py-2 text-[0.8125rem] text-muted"
+          >
+            <span class="flex items-center gap-2">
+              <span class="lot-marker bg-accent" aria-hidden="true"></span>Estás aquí
+            </span>
+            <span class="text-[0.9375rem] font-bold text-ink">{{ profile.displayName }}</span>
+          </figcaption>
+        </figure>
 
-      <div class="mt-10 grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-16">
-        <div>
-          <p class="text-xl font-medium md:text-[1.563rem]">
-            {{ profile.role }} en {{ profile.location }}
-          </p>
-          <p class="mt-4 max-w-[60ch] text-band-muted">{{ profile.summary }}</p>
+        <NuxtLink
+          v-for="lot in lots"
+          :key="lot.slug"
+          :to="`/projects/${lot.slug}`"
+          class="map-lot group pointer-events-auto"
+          :class="lot.side === 'left' ? 'flex-row-reverse' : ''"
+          :style="{ left: `${(lot.x / 1440) * 100}%`, top: `${(lot.y / 900) * 100}%` }"
+        >
+          <span class="lot-marker mt-1" :class="lot.live ? 'bg-accent' : 'bg-paper'" aria-hidden="true"></span>
+          <span class="flex flex-col gap-0.5 rounded border border-rule bg-paper/90 px-3 py-2 transition-colors group-hover:border-ink">
+            <span class="text-xs text-muted">Lote {{ lot.number }}</span>
+            <span class="text-lg font-bold leading-tight group-hover:text-accent-ink" style="font-stretch: 112%">
+              {{ lot.title }}
+            </span>
+            <span v-if="lot.area" class="text-[0.8125rem] text-muted">{{ lot.area }}</span>
+          </span>
+        </NuxtLink>
+      </div>
+    </div>
 
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <a :href="`mailto:${profile.email}`" class="btn-primary">Escribirme</a>
-            <NuxtLink to="/projects" class="btn-ghost">Ver proyectos</NuxtLink>
-            <a
-              v-for="link in profile.links"
-              :key="link.url"
-              :href="link.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex h-12 w-12 items-center justify-center rounded-md text-band-muted transition-colors hover:text-band-ink"
-              :aria-label="link.label"
-            >
-              <UiIcon :name="iconFor(link.label)" :size="22" />
-            </a>
-          </div>
-        </div>
-
+    <div class="wrap relative flex flex-1 flex-col justify-center py-16 md:py-24">
+      <div class="max-w-[37.5rem] bg-paper/80 py-2">
         <NuxtImg
           format="webp"
-          src="/projects/profile-image.png"
-          sizes="112px md:192px"
+          src="/projects/avatar.png"
+          sizes="96px"
           densities="x1 x2"
-          fetchpriority="high"
-          preload
-          :alt="`Retrato de ${profile.name} ${profile.lastName}`"
-          width="200"
-          height="200"
-          class="order-first h-28 w-28 rounded-full object-cover ring-4 ring-band-ink/15 md:order-none md:h-48 md:w-48"
+          alt=""
+          class="avatar-ring mb-7 h-24 w-24 xl:hidden"
         />
+        <p class="mb-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.9375rem] text-muted">
+          <span v-if="profile.available" class="lot-marker bg-accent" aria-hidden="true"></span>
+          <span v-if="profile.available">Disponible ·</span>
+          <span>{{ profile.location }}<template v-if="profile.coordinates"> · {{ profile.coordinates }}</template></span>
+        </p>
+
+        <h1 id="hero-title" class="type-display hero-name">
+          <span v-for="word in nameLines" :key="word" class="block">{{ word }}</span>
+        </h1>
+
+        <p class="mt-7 text-xl leading-normal md:text-[1.3125rem]">
+          {{ profile.role }}. {{ profile.tagline }}
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-3">
+          <a href="#proyectos" class="btn-ink">Recorrer proyectos</a>
+          <a :href="`mailto:${profile.email}`" class="btn-ghost">Escribirme</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap relative">
+      <div
+        class="flex flex-col gap-2 border-t border-rule pb-7 pt-5 text-sm text-muted md:flex-row md:justify-between md:gap-10"
+      >
+        <p>Escala 1 : {{ profile.yearsOfExperience }} años · {{ companies }} empresas</p>
+        <p v-if="profile.clients.length">
+          <span class="sr-only">He trabajado para: </span>{{ profile.clients.join(" · ") }}
+        </p>
       </div>
     </div>
   </section>
@@ -54,32 +96,83 @@
 
 <script setup lang="ts">
 import type { ProfileCollectionItem } from "@nuxt/content";
-import type { IconName } from "~/components/ui/Icon.vue";
 
-defineProps<{ profile: ProfileCollectionItem }>();
+import type { ProjectsCollectionItem } from "@nuxt/content";
 
-const iconFor = (label: string): IconName =>
-  label.toLowerCase().includes("linkedin") ? "linkedin" : "github";
+const props = withDefaults(
+  defineProps<{ profile: ProfileCollectionItem; companies: number; projects?: ProjectsCollectionItem[] }>(),
+  { projects: () => [] }
+);
+
+const nameLines = computed(() => props.profile.displayName.split(" "));
+
+// Lugares del mapa alrededor de la cima (coordenadas del viewBox 1440×900).
+// `left`: la etiqueta va a la izquierda del rombo para no salirse por la derecha.
+const spots = [
+  { x: 880, y: 215, side: "right" },
+  { x: 1250, y: 235, side: "left" },
+  { x: 830, y: 690, side: "right" },
+  { x: 1245, y: 690, side: "left" },
+] as const;
+
+const lots = computed(() =>
+  props.projects.slice(0, spots.length).map((project, i) => ({
+    ...spots[i]!,
+    slug: project.slug,
+    title: project.title,
+    area: project.area,
+    live: Boolean(project.demo),
+    number: String(i + 1).padStart(2, "0"),
+  }))
+);
 </script>
 
 <style scoped>
+/* Mismo encuadre que preserveAspectRatio="xMidYMid slice": cubre el hero y se recorta centrado. */
+.map-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 160cqh);
+  height: max(62.5cqw, 100cqh);
+  transform: translate(-50%, -50%);
+}
+
+/* Cima de las curvas: (1040, 470) en el viewBox. */
+.map-point {
+  position: absolute;
+  left: calc(1040 / 1440 * 100%);
+  top: calc(470 / 900 * 100%);
+  transform: translate(-50%, -50%);
+}
+
+/* El rombo de cada lote cae en su coordenada; la etiqueta va a un lado. */
+.map-lot {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: max-content;
+  transform: translate(-0.375rem, -0.625rem);
+}
+.map-lot.flex-row-reverse {
+  transform: translate(calc(-100% + 0.375rem), -0.625rem);
+}
+
+.avatar-ring {
+  border-radius: 9999px;
+  object-fit: cover;
+  object-position: top;
+  background: var(--surface);
+  border: 3px solid var(--ink);
+  box-shadow:
+    0 0 0 10px var(--paper),
+    0 0 0 12px var(--rule);
+}
+
 .hero-name {
-  font-size: clamp(2.5rem, 7.4vw, 6.25rem);
-}
-
-/* Único momento animado del sitio: el nombre entra por líneas al cargar. */
-.hero-line {
-  display: block;
-  animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.hero-line + .hero-line {
-  animation-delay: 120ms;
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.35em);
-  }
+  font-size: clamp(4rem, 8.5vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
 }
 </style>

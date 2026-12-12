@@ -106,6 +106,44 @@ html[data-theme="dark"] {
   }
 }
 
+@utility btn-ink {
+  @apply btn;
+  background: var(--ink);
+  color: var(--paper);
+  &:hover {
+    background: color-mix(in srgb, var(--ink) 85%, var(--paper));
+  }
+}
+
+/* Títulos de sección del plano: grandes y expandidos. */
+@utility plan-title {
+  @apply type-display;
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+/* Rombo que marca un lote o una parada en el plano. El fondo lo pone quien lo usa. */
+@utility lot-marker {
+  display: inline-block;
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+/* Cuadrícula de plano para el fondo del hero. */
+@utility plan-grid {
+  background-image: linear-gradient(color-mix(in srgb, var(--band) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--band) 7%, transparent) 1px, transparent 1px);
+  background-size: 120px 120px;
+  html[data-theme="dark"] & {
+    background-image: linear-gradient(color-mix(in srgb, var(--band-muted) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--band-muted) 6%, transparent) 1px, transparent 1px);
+  }
+}
+
 @utility section-title {
   @apply type-display text-[1.953rem] md:text-[2.441rem];
 }

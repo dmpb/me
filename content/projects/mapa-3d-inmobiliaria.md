@@ -1,6 +1,7 @@
 ---
 title: Mapa 3D Inmobiliaria
 description: Sistema interactivo para visualizar los lotes de un proyecto inmobiliario y su estado de venta en tiempo real.
+area: Ventas inmobiliarias
 slug: mapa-3d-inmobiliaria
 order: 4
 featured: true

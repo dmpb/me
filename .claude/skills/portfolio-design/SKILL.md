@@ -19,12 +19,17 @@ description: Sistema de diseño del portafolio de Daniel Ponce (dmpb.github.io/m
   Leerlo antes de escribir contenido. Si el sitio y el CV no coinciden, gana el CV.
   El PDF nunca se copia a `public/` ni se sube al repositorio.
 
-## Identidad: "del CV a la web"
+## Identidad: "Plano y territorio"
 
-El CV impreso de Daniel usa una franja superior azul marino y una columna lateral gris azulada.
-El sitio continúa esa identidad: quien recibe el PDF y luego abre la web debe reconocer la misma
-marca. No se usa el kit genérico de "dev portfolio" (fondo casi negro, glassmorphism, degradados
-azul-morado, rejillas de fondo, brillos en las tarjetas).
+Daniel construyó mapas 3D de lotes a partir de planos de AutoCAD; el sitio se lee como un plano
+técnico. El hero tiene curvas de nivel que se apartan del cursor sobre una cuadrícula de plano,
+los proyectos son "lotes" de una manzana, la experiencia es una "ruta" con paradas y el stack es
+la "leyenda". Mantiene los colores del CV (azul marino y gris azulado) para que quien recibe el
+PDF reconozca la marca. Elegida por Daniel en diciembre de 2026 (maqueta B del lienzo de diseño).
+
+La metáfora vive en la estructura (bordes de parcela, rombos, línea punteada, cuadrícula), no en
+adornos. No se usa el kit genérico de "dev portfolio": fondo casi negro, glassmorphism,
+degradados azul-morado, brillos en las tarjetas. La cuadrícula de fondo solo va en el hero.
 
 ### Color
 
@@ -44,7 +49,9 @@ Los tokens viven en `app/assets/css/main.css` como variables CSS y se exponen a 
 | `--rule`       | `#C9D3E0` | `#2A3D5E` | Líneas divisorias y bordes                            |
 | `--accent`     | `#E9A23B` | `#E9A23B` | Acento único: botón principal, subrayado de enlaces, foco |
 | `--accent-ink` | `#8A5300` | `#E9A23B` | Ámbar como color de texto (hover de enlaces, viñetas) |
-- El ámbar marca solo lo que se puede hacer clic. Nunca se usa como decoración.
+- El ámbar marca lo que se puede hacer clic (botones, subrayados, foco) y el estado "en producción /
+  disponible / actual" de los rombos (`lot-marker`): proyecto con demo, empleo actual, disponibilidad.
+  Nunca se usa como decoración.
 - Prohibido: degradados decorativos, `backdrop-blur`, brillos, sombras grises repetidas.
 - Contraste AA verificado: `#E9A23B` sobre `--paper` no llega (≈2:1), por eso como texto se usa
   `--accent-ink` (`#8A5300`, 5.6:1). El botón principal es ámbar con texto `#0E1A2B` (8:1).
@@ -57,49 +64,59 @@ latino está en `public/fonts/` (licencia OFL) y se precarga desde `nuxt.config.
 - Display: utilidad `type-display` (ancho 125 %, peso 800) para el nombre y los títulos de sección;
   `section-title` aplica además el tamaño. Los títulos menores (empresa, proyecto) usan peso 700 y ancho 110 %.
 - Texto: Archivo con ancho normal, peso 400/500 y `line-height: 1.6`.
-- Escala (ratio 1.25): 14 · 16 · 20 · 25 · 31 · 39 · 49 · 61 px; el nombre del hero usa `clamp(2.5rem, 7.4vw, 6.25rem)` para caber en dos líneas a 1440 px.
+- Escala (ratio 1.25): 14 · 16 · 20 · 25 · 31 · 39 · 49 · 61 px. El hero muestra `displayName`
+  (una palabra por línea) con `clamp(4rem, 8.5vw, 7.5rem)`; los títulos de sección usan `plan-title`
+  (`clamp(2.75rem, 6vw, 5rem)`).
 - Longitud de línea del texto: máximo `68ch`.
 - Sin mayúsculas sostenidas en etiquetas, sin "eyebrows" sobre los títulos, sin monoespaciada
   para metadatos y sin resaltar una sola palabra del titular con color.
 
 ### Layout
 
-Alineado a la izquierda, rejilla de 12 columnas, `max-width: 72rem`.
+Alineado a la izquierda, `max-width: 72rem` (`.wrap`).
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│ NAVY  Daniel Marcelo                         [foto]      │  ← hero: el único momento audaz
-│       ESPINOZA PONCE (expandida, enorme)                 │
-│       Desarrollador Full Stack · Lima · 5 años           │
-│       [Escribirme]  [Ver proyectos]  GitHub  LinkedIn    │
+│ PAPER + cuadrícula 120 px + curvas de nivel (interactivas)│  ← hero
+│ ◆ Disponible · Lima, Perú · 12°02′ S 77°01′ O            │
+│ Daniel                                                   │
+│ Ponce   (displayName)        ◆ Lote 01   ◆ Lote 02       │
+│                                   ( avatar )  ◆ Estás aquí│
+│                              ◆ Lote 03   ◆ Lote 04       │
+│ Desarrollador Full Stack. {tagline}                      │
+│ [Recorrer proyectos] (btn-ink)  [Escribirme] (btn-ghost) │
+│ ──────────────────────────────────────────────────────── │
+│ Escala 1 : 5 años · 6 empresas      Kia Perú · Plaza Vea…│
 ├──────────────────────────────────────────────────────────┤
-│ Clientes: Kia Perú  Plaza Vea  Renzo Costa  Epass  ...   │  ← prueba social en texto
-├────────────┬─────────────────────────────────────────────┤
-│ 2024–hoy   │ TD Consultores — Full Stack (remoto)         │  ← experiencia: cronología real,
-│ 2024       │ Impulse World — Full Stack (remoto, EE.UU.)  │    el año en la columna izquierda
-│ 2023–2024  │ Techsultor ...                               │
-├────────────┴─────────────────────────────────────────────┤
-│ Perulytics  [captura grande]  problema / stack / demo    │  ← un proyecto destacado grande
-│ CineScope · Paymolt · Mapa 3D  → filas de lista, no cards│    y el resto en filas
+│ Plano de proyectos             intro + Ver todos         │
+│ ┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓  ← parcelas 2×2 con  │
+│ ┃◆ Lote 01  área ┃◆ Lote 02  área ┃    borde de 2 px ink │
+│ ┃ [captura 16:9] ┃ [captura 16:9] ┃    (ProjectLot)      │
+│ ┃ Título · texto ┃ ...            ┃                      │
 ├──────────────────────────────────────────────────────────┤
-│ Conocimientos: lista de definiciones por área            │
+│ BAND  La ruta                    intro + logro           │
+│ ┆◆ periodo / empresa / rol     resumen                    │  ← cronología real, línea punteada
 ├──────────────────────────────────────────────────────────┤
-│ Logros · Formación · Certificados                        │
+│ Leyenda técnica: tabla de definiciones (3 columnas)       │
+│ Formación … · Ver certificados                           │
 ├──────────────────────────────────────────────────────────┤
-│ dmep17@gmail.com (grande, enlace)     LinkedIn  GitHub   │
+│ SURFACE + curvas suaves   ◆ Estás aquí. ¿Siguiente lote? │
+│ dmep17@gmail.com (enorme, enlace)   GitHub  LinkedIn      │
 └──────────────────────────────────────────────────────────┘
 ```
 
-- La experiencia es una secuencia real: ahí sí se permite una cronología con años.
-  Los proyectos y los conocimientos no se numeran.
-- Los proyectos no son una cuadrícula de tarjetas idénticas: uno destacado y el resto en filas
-  con nombre, una línea de descripción, stack y enlaces (Demo / Código).
-- Radio de borde jerárquico: 0 en las secciones, 6 px en botones, 12 px solo en capturas.
+- Los proyectos destacados son lotes numerados ("Lote 01"): el número es su posición en la manzana
+  (orden de `order`), no un ranking. En `/projects` siguen las filas (`ProjectRow`).
+- Un proyecto sin captura muestra `ProjectLotPlan` (manzana de lotes ilustrada).
+- La experiencia es una secuencia real: rombo ámbar en el empleo actual.
+- Radio de borde jerárquico: 0 en secciones y parcelas, 6 px en botones.
 
 ### Movimiento
 
-- Un solo momento orquestado: al cargar, el nombre del hero aparece por líneas (≤ 600 ms en total).
-- Nada de animaciones al hacer scroll, `shimmer` ni zoom en las imágenes al pasar el cursor.
+- Un solo momento orquestado: al cargar, las curvas de nivel del hero se trazan (`HomeContours draw`).
+- Respuesta al cursor: las curvas del hero se apartan del puntero (solo con ratón fino y sin
+  "reducir movimiento"), y las parcelas cambian a `bg-surface` al pasar el cursor.
+- Nada de animaciones al hacer scroll, `shimmer` ni zoom en las imágenes.
 - Transiciones solo como respuesta a acciones (menú, cambio de tema, foco).
 - Respetar siempre `prefers-reduced-motion: reduce`.
 
@@ -137,8 +154,20 @@ El sitio no ofrece el CV en PDF para descargar.
 
 ## Notas de implementación
 
-- Utilidades propias en `main.css`: `type-display`, `section-title`, `link`, `btn-primary`, `btn-ghost`,
-  y el contenedor `.wrap`.
+- Utilidades propias en `main.css`: `type-display`, `section-title`, `plan-title`, `link`,
+  `btn-primary`, `btn-ghost`, `btn-ink`, `lot-marker` (rombo; el fondo lo pone quien lo usa),
+  `plan-grid` (cuadrícula del hero) y el contenedor `.wrap`.
+- Retrato: `public/projects/avatar.png` es una ilustración (sin foto real) con fondo transparente.
+  En `xl` va en un círculo en la cima de las curvas con la etiqueta "Estás aquí"; en pantallas
+  menores, un círculo de 96 px sobre el texto. Para cambiarla, basta reemplazar ese archivo
+  (cuadrado, cabeza y hombros, fondo transparente, ≥ 800 px).
+- Mapa del hero (solo `xl`): una capa `.map-plane` con `container-type: size` reproduce el encuadre
+  `slice` del SVG, así el avatar (cima, 1040×470) y los lotes caen siempre sobre las curvas. Los
+  proyectos destacados se ubican en los cuatro lugares de `spots` en `Hero.vue` (coordenadas del
+  viewBox); `side: "left"` pone la etiqueta a la izquierda para no salirse por la derecha.
+- `HomeContours` genera las curvas en SVG (viewBox 1440×900, `slice`); el color sale de `currentColor`.
+- Textos del hero desde `content/profile.yml` (`displayName`, `tagline`, `coordinates`); el resumen
+  de cada empleo en `summary` y el tipo de proyecto en `area`.
 - `.project-content` está fuera de las capas de Tailwind a propósito: los estilos de `prose` viven
   en la capa `utilities` y ganarían a cualquier regla en `components`.
 - El Markdown de un proyecto no repite lo que ya muestra la cabecera (título, descripción, demo,

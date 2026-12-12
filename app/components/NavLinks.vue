@@ -1,6 +1,6 @@
 <template>
   <nav aria-label="Principal">
-    <ul class="flex items-center gap-5 text-[0.95rem] font-medium sm:gap-7">
+    <ul class="flex items-center gap-3.5 text-[0.95rem] font-medium sm:gap-7">
       <li v-for="link in links" :key="link.to">
         <NuxtLink
           :to="link.to"

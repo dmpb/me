@@ -4,6 +4,7 @@ location: Lima
 mode: Remoto (Perú)
 start: "2023-04"
 end: "2024-02"
+summary: Tiendas en línea, sistemas para restaurantes y plataformas educativas; pagos con BBVA vía API y despliegues en AWS y DigitalOcean.
 highlights:
   - Desarrollo de sitios web y tiendas en línea con WordPress y WooCommerce.
   - Sistemas de gestión para restaurantes con órdenes, pedidos y control administrativo.

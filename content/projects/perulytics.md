@@ -2,6 +2,7 @@
 title: Perulytics
 description: Dashboard interactivo para visualizar en tiempo real las tendencias de la disputa electoral en Perú, con foco en la batalla por el segundo lugar entre los candidatos.
 image: perulytics.png
+area: Datos en tiempo real
 slug: perulytics
 order: 1
 featured: true

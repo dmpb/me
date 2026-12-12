@@ -1,24 +1,25 @@
 <template>
   <div v-if="profile">
-    <HomeHero :profile="profile" />
-    <HomeClients v-if="profile.clients.length" :clients="profile.clients" />
-    <HomeExperience v-if="experience?.length" :experience="experience" />
+    <HomeHero :profile="profile" :companies="experience?.length ?? 0" :projects="featuredProjects" />
     <HomeProjects v-if="featuredProjects.length" :projects="featuredProjects" />
-    <HomeSkills v-if="skills?.length" :skills="skills" />
-    <HomeBackground :profile="profile" :certificates="certificates ?? []" />
+    <HomeExperience
+      v-if="experience?.length"
+      :experience="experience"
+      :years="profile.yearsOfExperience"
+      :achievement="profile.achievements[0]"
+    />
+    <HomeSkills v-if="skills?.length" :skills="skills" :education="profile.education" />
     <HomeContact :email="profile.email" :links="profile.links" />
   </div>
 </template>
 
 <script setup lang="ts">
-const [{ data: profile }, { data: skills }, { data: experience }, { data: projects }, { data: certificates }] =
-  await Promise.all([
-    useProfile(),
-    useSkills(),
-    useExperience(),
-    useProjects(),
-    useCertificates({ featured: true }),
-  ]);
+const [{ data: profile }, { data: skills }, { data: experience }, { data: projects }] = await Promise.all([
+  useProfile(),
+  useSkills(),
+  useExperience(),
+  useProjects(),
+]);
 
 const featuredProjects = computed(() => (projects.value ?? []).filter((p) => p.featured));
 
@@ -48,7 +49,7 @@ useHead({
           jobTitle: p.role,
           description: p.summary,
           url: `${siteUrl}/`,
-          image: `${siteUrl}/projects/profile-image.png`,
+          image: `${siteUrl}/projects/avatar.png`,
           email: `mailto:${p.email}`,
           address: { "@type": "PostalAddress", addressLocality: "Lima", addressCountry: "PE" },
           sameAs: p.links.map((link) => link.url),
