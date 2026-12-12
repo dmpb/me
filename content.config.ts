@@ -87,6 +87,11 @@ export default defineContentConfig({
         description: z.string(),
         // Tipo de producto, se muestra junto al número de lote en la portada.
         area: z.string().optional(),
+        // Ficha del caso de estudio, en la cabecera del detalle.
+        role: z.string().optional(),
+        year: z.string().optional(),
+        // Resultado en una frase, sin cifras que no se puedan comprobar.
+        outcome: z.string().optional(),
         image: z.string().optional(),
         slug: z.string(),
         order: z.number(),

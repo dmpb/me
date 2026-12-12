@@ -9,6 +9,15 @@
           <UiIcon name="arrow-left" :size="16" /> Todos los proyectos
         </NuxtLink>
       </template>
+      <dl
+        v-if="facts.length"
+        class="mt-8 grid max-w-4xl gap-x-10 gap-y-4 border-t border-band-muted/40 pt-6 sm:grid-cols-[auto_auto_minmax(0,1fr)]"
+      >
+        <div v-for="fact in facts" :key="fact.label">
+          <dt class="text-sm text-band-muted">{{ fact.label }}</dt>
+          <dd class="mt-0.5 font-semibold">{{ fact.value }}</dd>
+        </div>
+      </dl>
       <ul class="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-sm text-band-muted" aria-label="Tecnologías">
         <li v-for="item in project.stack" :key="item">{{ item }}</li>
       </ul>
@@ -72,6 +81,14 @@ const { data: surround } = await useAsyncData(`project-surround-${slug}`, () =>
   })
     .where("archived", "=", false)
     .order("order", "ASC")
+);
+
+const facts = computed(() =>
+  [
+    { label: "Año", value: project.value?.year },
+    { label: "Rol", value: project.value?.role },
+    { label: "Resultado", value: project.value?.outcome },
+  ].filter((fact): fact is { label: string; value: string } => Boolean(fact.value))
 );
 
 const prev = computed(() => surround.value?.[0] ?? null);
