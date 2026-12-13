@@ -37,6 +37,30 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://dmpb.github.io/me/projects/quadra/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/quadra/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/quadra/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dmpb.github.io/me/en/projects/quadra/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/quadra/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/quadra/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dmpb.github.io/me/projects/marcadorcito/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/marcadorcito/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/marcadorcito/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dmpb.github.io/me/en/projects/marcadorcito/</loc>
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/marcadorcito/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/marcadorcito/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://dmpb.github.io/me/projects/asistente-compras-ia/</loc>
     <xhtml:link rel="alternate" hreflang="es-PE" href="https://dmpb.github.io/me/projects/asistente-compras-ia/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://dmpb.github.io/me/en/projects/asistente-compras-ia/"/>
