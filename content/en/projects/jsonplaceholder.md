@@ -3,7 +3,7 @@ title: JSONPlaceholder API
 description: REST API built with Laravel that mimics a real backend to make integration testing of frontend applications easier.
 image: jsonplaceholder.png
 slug: jsonplaceholder
-order: 5
+order: 7
 year: "2021"
 stack:
   - Laravel

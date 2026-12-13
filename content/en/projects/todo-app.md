@@ -3,7 +3,7 @@ title: ToDo App
 description: Task manager built with Vue.js that consumes the JSONPlaceholder API.
 image: todoapp.png
 slug: todo-app
-order: 6
+order: 8
 archived: true
 stack:
   - Vue.js

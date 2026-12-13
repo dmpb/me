@@ -4,7 +4,7 @@ description: Enlaces de pago para que pequeños negocios cobren con tarjeta por 
 image: paymolt.png
 area: Pagos
 slug: paymolt
-order: 4
+order: 6
 featured: true
 role: Desarrollo full stack, en solitario
 year: "2021"

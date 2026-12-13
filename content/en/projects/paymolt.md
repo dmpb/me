@@ -4,7 +4,7 @@ description: Payment links that let small businesses take card payments online, 
 image: paymolt.png
 area: Payments
 slug: paymolt
-order: 4
+order: 6
 featured: true
 role: Full stack development, solo
 year: "2021"

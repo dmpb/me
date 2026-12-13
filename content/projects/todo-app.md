@@ -3,7 +3,7 @@ title: ToDo App
 description: Aplicación web para gestión de tareas desarrollada con Vue.js que consume la API JSONPlaceholder.
 image: todoapp.png
 slug: todo-app
-order: 6
+order: 8
 archived: true
 stack:
   - Vue.js

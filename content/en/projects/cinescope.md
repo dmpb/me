@@ -4,7 +4,7 @@ description: Netflix-inspired movie catalog powered by the TMDb API, with server
 image: cinescope.png
 area: Catalog
 slug: cinescope
-order: 3
+order: 5
 featured: true
 role: Frontend development, solo
 year: "2026"

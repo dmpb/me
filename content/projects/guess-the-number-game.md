@@ -3,7 +3,7 @@ title: Guess the Number Game
 description: Juego interactivo desarrollado con JavaScript donde el usuario debe adivinar un número aleatorio entre 1 y 100.
 image: guessthenumber.png
 slug: guess-the-number-game
-order: 8
+order: 10
 archived: true
 stack:
   - HTML

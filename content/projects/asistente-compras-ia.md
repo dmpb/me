@@ -3,7 +3,7 @@ title: Asistente de compras con IA
 description: Chatbot que recomienda productos a partir de los datos de una tienda e-commerce y acompaña al cliente hasta elegir el que mejor le conviene. Ganó el Hackathon Interno 2025 de TD Consultores.
 area: Comercio con IA
 slug: asistente-compras-ia
-order: 2
+order: 4
 featured: true
 role: Ganador del Hackathon Interno 2025, TD Consultores
 year: "2025"
