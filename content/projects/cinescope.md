@@ -4,7 +4,7 @@ description: Catálogo de películas inspirado en Netflix que consume la API de 
 image: cinescope.png
 area: Catálogo
 slug: cinescope
-order: 3
+order: 5
 featured: true
 role: Desarrollo frontend, en solitario
 year: "2026"

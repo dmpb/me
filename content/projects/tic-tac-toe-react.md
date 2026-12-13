@@ -3,7 +3,7 @@ title: Tic Tac Toe - React
 description: Proyecto de estudio basado en el tutorial de React para construir un juego de Tic Tac Toe con Vite, TypeScript y Tailwind CSS.
 image: tic-tac-toe.png
 slug: tic-tac-toe-react
-order: 7
+order: 9
 archived: true
 stack:
   - React

@@ -3,7 +3,7 @@ title: AI shopping assistant
 description: Chatbot that recommends products from an e-commerce store's data and guides customers until they pick the one that suits them best. Won TD Consultores' 2025 Internal Hackathon.
 area: AI commerce
 slug: asistente-compras-ia
-order: 2
+order: 4
 featured: true
 role: Winner of the 2025 Internal Hackathon, TD Consultores
 year: "2025"
