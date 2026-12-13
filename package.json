@@ -34,6 +34,7 @@
     "tar": "^8.1.8",
     "glob": "^15.0.3",
     "minimatch": "^11.0.12",
-    "postcss-selector-parser": "^7.2.1"
+    "postcss-selector-parser": "^7.2.1",
+    "zod": "^4.6.6"
   }
 }
